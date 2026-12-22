@@ -1,0 +1,5 @@
+Recorded inputs: {'credit': 1200}
+Path expression (unsigned 64-bit):
+credit
+Observed result: 1200
+Input-to-output instructions: 24 Arithmetic: 0

@@ -1,0 +1,43 @@
+# Fixed path, steps 0..24 (exclusive), concrete memory addresses
+# Symbols are live values at first read, not necessarily function arguments.
+s0: u64 = 5  # rdi at step 3
+
+result: u64 = s0*
+Concat(0, 4294967292 + Extract(31, 0, s0))*
+Concat(0, 4294967293 + Extract(31, 0, s0))*
+Concat(0, 4294967294 + Extract(31, 0, s0))*
+Concat(0, 4294967295 + Extract(31, 0, s0))
+# Observed inputs give 120. Checked 25 register/read values.
+
+# Candidate loop for this path, with simultaneous assignment
+# Initial x0 = 1, y0 = s0
+# Loop expression (u64): x0*
+y0*
+Concat(0, 4294967292 + Extract(31, 0, y0))*
+Concat(0, 4294967293 + Extract(31, 0, y0))*
+Concat(0, 4294967294 + Extract(31, 0, y0))*
+Concat(0, 4294967295 + Extract(31, 0, y0))
+x, y = x0, y0
+repeat 5 times:
+    t = u64(x * y)
+    x, y = t, u32(y -1)
+return t
+
+# 3  imul rax,rdi  =>  s0
+# 5  dec edi  =>  4294967295 + Extract(31, 0, s0)
+# 7  imul rax,rdi  =>  s0*Concat(0, 4294967295 + Extract(31, 0, s0))
+# 9  dec edi  =>  4294967294 + Extract(31, 0, s0)
+# 11  imul rax,rdi  =>  s0*
+Concat(0, 4294967294 + Extract(31, 0, s0))*
+Concat(0, 4294967295 + Extract(31, 0, s0))
+# 13  dec edi  =>  4294967293 + Extract(31, 0, s0)
+# 15  imul rax,rdi  =>  s0*
+Concat(0, 4294967293 + Extract(31, 0, s0))*
+Concat(0, 4294967294 + Extract(31, 0, s0))*
+Concat(0, 4294967295 + Extract(31, 0, s0))
+# 17  dec edi  =>  4294967292 + Extract(31, 0, s0)
+# 19  imul rax,rdi  =>  s0*
+Concat(0, 4294967292 + Extract(31, 0, s0))*
+Concat(0, 4294967293 + Extract(31, 0, s0))*
+Concat(0, 4294967294 + Extract(31, 0, s0))*
+Concat(0, 4294967295 + Extract(31, 0, s0))

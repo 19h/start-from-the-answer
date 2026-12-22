@@ -1,0 +1,2 @@
+$ python mini_slice.py $T/10.trace rbx
+253841 executed, 4180 supply rbx

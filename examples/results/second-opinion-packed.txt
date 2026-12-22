@@ -1,0 +1,5 @@
+$ python second_opinion.py $T/packed.trace $L/payload/checkout.snapshot.elf 0x4022b0:8 0x400840=c3
+411826 of 411826 steps at the same address, final registers equal
+31 results of cpuid and rdtsc taken from the recording
+a register differs before 10290 steps, a flag before 28142
+needed for the result, an address or a jump: 0

@@ -1,0 +1,10 @@
+# The programs, recorded states and vendored sources must arrive byte for byte.
+* -text
+*.elf binary
+*.bin binary
+*.regs binary
+fulfillment/checkout* binary
+
+# Keep the language statistics and diffs about this repository's own code.
+rax/** linguist-vendored
+linux-loader/** linguist-vendored

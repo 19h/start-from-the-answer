@@ -1,0 +1,14 @@
+cd ../experiment && CARGO_PROFILE_RELEASE_OPT_LEVEL=2 CARGO_PROFILE_RELEASE_CODEGEN_UNITS=128 cargo build --locked --release --bins
+    Finished `release` profile [optimized] target(s) in 0.04s
+cd payload && sha256sum -c SHA256SUMS
+checkout.snapshot.elf: OK
+entry.regs: OK
+main.bin: OK
+vm.bin: OK
+runtime.bin: OK
+data.bin: OK
+heap.bin: OK
+cd payload && ../../experiment/.venv/bin/python ../cases.py && ../../experiment/.venv/bin/python measure.py
+../experiment/target/release/checkout_replay
+411826 steps. All PCs and seven outputs match.
+cd payload && mkdir -p results && ../../experiment/.venv/bin/python ../slices.py && ../../experiment/.venv/bin/python ../analyze.py && ../../experiment/.venv/bin/python ../credit_probe.py --no-native

@@ -1,0 +1,5 @@
+0 400957 95 7fffffffecc0
+
+thread 'main' (2688335) panicked at src/bin/checkout_replay.rs:26:46:
+step 31981 at 74048e: Fault(AccessFault { addr: 13095232, access: Read, kind: Unmapped, pc: 7603342 })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

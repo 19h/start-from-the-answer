@@ -1,0 +1,42 @@
+step	pc	operation	value	expression
+110376	6a456d	imul rdx	2998	price1*stock1
+110819	64e907	add rdi,rdx	2998	price1*stock1
+111689	72996f	imul rdx	1700	grams1*stock1
+112838	707d52	add rdi,rdx	1700	grams1*stock1
+133512	6157ad	add rdx,r11	3002	4 + price1*stock1
+135426	7487a4	shr rdx,cl	375	Concat(0, Extract(63, 3, 4 + price1*stock1))
+135941	69e0ba	add rdx,r11	375	Concat(0, Extract(63, 3, 4 + price1*stock1))
+178495	6a456d	imul rdx	4350	price2*requested2
+178938	64e907	add rdi,rdx	7348	price1*stock1 + price2*requested2
+179808	72996f	imul rdx	1680	grams2*requested2
+180957	707d52	add rdi,rdx	3380	grams1*stock1 + grams2*requested2
+270557	6a456d	imul rdx	1197	price4*requested4
+271000	64e907	add rdi,rdx	8545	price1*stock1 + price2*requested2 + price4*requested4
+271870	72996f	imul rdx	450	grams4*requested4
+273019	707d52	add rdi,rdx	3830	grams1*stock1 + grams2*requested2 + grams4*requested4
+293693	6157ad	add rdx,r11	1201	4 + price4*requested4
+295607	7487a4	shr rdx,cl	150	Concat(0, Extract(63, 3, 4 + price4*requested4))
+296122	69e0ba	add rdx,r11	525	Concat(0, Extract(63, 3, 4 + price1*stock1)) + Concat(0, Extract(63, 3, 4 + price4*requested4))
+314311	613a1e	not r8	18446744073709543070	18446744073709551615 + 18446744073709551615*price1*stock1 + 18446744073709551615*price2*requested2 + 18446744073709551615*price4*requested4
+314313	613a26	not rax	18446744073709543070	18446744073709551615 + 18446744073709551615*price1*stock1 + 18446744073709551615*price2*requested2 + 18446744073709551615*price4*requested4
+314315	613a2b	or r8,rax	18446744073709543070	18446744073709551615 + 18446744073709551615*price1*stock1 + 18446744073709551615*price2*requested2 + 18446744073709551615*price4*requested4
+314833	6a08f0	add rdx,rcx	18446744073709543595	18446744073709551615 + 18446744073709551615*price1*stock1 + 18446744073709551615*price2*requested2 + 18446744073709551615*price4*requested4 + Concat(0, Extract(63, 3, 4 + price1*stock1)) + Concat(0, Extract(63, 3, 4 + price4*requested4))
+314997	66f11f	not r8	8020	price1*stock1 + price2*requested2 + price4*requested4 + 18446744073709551615* Concat(0, Extract(63, 3, 4 + price1*stock1)) + 18446744073709551615* Concat(0, Extract(63, 3, 4 + price4*requested4))
+314999	66f127	not rax	8020	price1*stock1 + price2*requested2 + price4*requested4 + 18446744073709551615* Concat(0, Extract(63, 3, 4 + price1*stock1)) + 18446744073709551615* Concat(0, Extract(63, 3, 4 + price4*requested4))
+315000	66f12a	or r8,rax	8020	price1*stock1 + price2*requested2 + price4*requested4 + 18446744073709551615* Concat(0, Extract(63, 3, 4 + price1*stock1)) + 18446744073709551615* Concat(0, Extract(63, 3, 4 + price4*requested4))
+351175	70d3ac	add rbx,rdx	2829	18446744073709550615 + grams1*stock1 + grams2*requested2 + grams4*requested4
+352718	66ecec	shr rbx,cl	353	Concat(0, Extract(63, 3, 18446744073709550615 + grams1*stock1 + grams2*requested2 + grams4*requested4))
+353228	6376f2	mul rdx	45	Extract(127, 64, 2361183241434822607* Concat(0, Extract(63, 3, 18446744073709550615 + grams1*stock1 + grams2*requested2 + grams4*requested4)))
+353537	6e9491	shr rbx,cl	2	Concat(0, Extract(127, 68, 2361183241434822607* Concat(0, Extract(63, 3, 18446744073709550615 + grams1*stock1 + grams2*requested2 + grams4*requested4))))
+355370	67279d	imul rdx	350	175* Concat(0, Extract(127, 68, 2361183241434822607* Concat(0, Extract(63, 3, 18446744073709550615 + grams1*stock1 + grams2*requested2 + grams4*requested4))))
+355752	73694e	add rbx,rdx	350	175* Concat(0, Extract(127, 68, 2361183241434822607* Concat(0, Extract(63, 3, 18446744073709550615 + grams1*stock1 + grams2*requested2 + grams4*requested4))))
+367250	65245b	add rcx,rdx	1345	995 + 175* Concat(0, Extract(127, 68, 2361183241434822607* Concat(0, Extract(63, 3, 18446744073709550615 + grams1*stock1 + grams2*requested2 + grams4*requested4))))
+378693	6a29be	add rdx,r11	1795	1445 + 175* Concat(0, Extract(127, 68, 2361183241434822607* Concat(0, Extract(63, 3, 18446744073709550615 + grams1*stock1 + grams2*requested2 + grams4*requested4))))
+400029	72bf8a	add rcx,rdi	9815	1445 + price1*stock1 + price2*requested2 + price4*requested4 + 18446744073709551615* Concat(0, Extract(63, 3, 4 + price1*stock1)) + 18446744073709551615* Concat(0, Extract(63, 3, 4 + price4*requested4)) + 175* Concat(0, Extract(127, 68, 2361183241434822607* Concat(0, Extract(63, 3, 18446744073709550615 + grams1*stock1 + grams2*requested2 + grams4*requested4))))
+400735	690802	not rdi	18446744073709541800	18446744073709550170 + 18446744073709551615*price1*stock1 + 18446744073709551615*price2*requested2 + 18446744073709551615*price4*requested4 + Concat(0, Extract(63, 3, 4 + price1*stock1)) + Concat(0, Extract(63, 3, 4 + price4*requested4)) + 18446744073709551441* Concat(0, Extract(127, 68, 2361183241434822607* Concat(0, Extract(63, 3, 18446744073709550615 + grams1*stock1 + grams2*requested2 + grams4*requested4))))
+400737	690807	not rax	18446744073709541800	18446744073709550170 + 18446744073709551615*price1*stock1 + 18446744073709551615*price2*requested2 + 18446744073709551615*price4*requested4 + Concat(0, Extract(63, 3, 4 + price1*stock1)) + Concat(0, Extract(63, 3, 4 + price4*requested4)) + 18446744073709551441* Concat(0, Extract(127, 68, 2361183241434822607* Concat(0, Extract(63, 3, 18446744073709550615 + grams1*stock1 + grams2*requested2 + grams4*requested4))))
+400738	69080a	and rdi,rax	18446744073709541800	18446744073709550170 + 18446744073709551615*price1*stock1 + 18446744073709551615*price2*requested2 + 18446744073709551615*price4*requested4 + Concat(0, Extract(63, 3, 4 + price1*stock1)) + Concat(0, Extract(63, 3, 4 + price4*requested4)) + 18446744073709551441* Concat(0, Extract(127, 68, 2361183241434822607* Concat(0, Extract(63, 3, 18446744073709550615 + grams1*stock1 + grams2*requested2 + grams4*requested4))))
+400834	6ee563	add rcx,rdi	18446744073709543000	18446744073709550170 + credit + 18446744073709551615*price1*stock1 + 18446744073709551615*price2*requested2 + 18446744073709551615*price4*requested4 + Concat(0, Extract(63, 3, 4 + price1*stock1)) + Concat(0, Extract(63, 3, 4 + price4*requested4)) + 18446744073709551441* Concat(0, Extract(127, 68, 2361183241434822607* Concat(0, Extract(63, 3, 18446744073709550615 + grams1*stock1 + grams2*requested2 + grams4*requested4))))
+401004	64ce4e	not rdx	8615	1445 + 18446744073709551615*credit + price1*stock1 + price2*requested2 + price4*requested4 + 18446744073709551615* Concat(0, Extract(63, 3, 4 + price1*stock1)) + 18446744073709551615* Concat(0, Extract(63, 3, 4 + price4*requested4)) + 175* Concat(0, Extract(127, 68, 2361183241434822607* Concat(0, Extract(63, 3, 18446744073709550615 + grams1*stock1 + grams2*requested2 + grams4*requested4))))
+401005	64ce51	not rbx	8615	1445 + 18446744073709551615*credit + price1*stock1 + price2*requested2 + price4*requested4 + 18446744073709551615* Concat(0, Extract(63, 3, 4 + price1*stock1)) + 18446744073709551615* Concat(0, Extract(63, 3, 4 + price4*requested4)) + 175* Concat(0, Extract(127, 68, 2361183241434822607* Concat(0, Extract(63, 3, 18446744073709550615 + grams1*stock1 + grams2*requested2 + grams4*requested4))))
+401009	64ce5e	or rdx,rbx	8615	1445 + 18446744073709551615*credit + price1*stock1 + price2*requested2 + price4*requested4 + 18446744073709551615* Concat(0, Extract(63, 3, 4 + price1*stock1)) + 18446744073709551615* Concat(0, Extract(63, 3, 4 + price4*requested4)) + 175* Concat(0, Extract(127, 68, 2361183241434822607* Concat(0, Extract(63, 3, 18446744073709550615 + grams1*stock1 + grams2*requested2 + grams4*requested4))))

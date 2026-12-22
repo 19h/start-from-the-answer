@@ -1,0 +1,13 @@
+step	pc	instruction	memory/bytes	post	consumers
+0	401000	mov eax,1		rax=0x1	3
+3	401009	imul rax,rdi		rax=0x5	7
+5	401011	dec edi		rdi=0x4	7,9
+7	401009	imul rax,rdi		rax=0x14	11
+9	401011	dec edi		rdi=0x3	11,13
+11	401009	imul rax,rdi		rax=0x3c	15
+13	401011	dec edi		rdi=0x2	15,17
+15	401009	imul rax,rdi		rax=0x78	19
+17	401011	dec edi		rdi=0x1	19
+19	401009	imul rax,rdi		rax=0x78	23
+23	401015	mov [402000h],rax	0x402000/8		24
+24	0x40101c	boundary		0x402000:8	

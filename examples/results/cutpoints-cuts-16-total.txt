@@ -1,0 +1,2 @@
+$ python cutpoints.py cuts 16 total
+16 rounds: 49 of 49 intermediate values proven, 49 queries, digest equal, 103.20 s

@@ -1,0 +1,16 @@
+$ python undefined.py $T/packed.trace $L/payload/checkout.snapshot.elf 0x400840=c3
+411826 of 411826 steps
+a register differs because of
+     554  undefined result of bswap
+     306  undefined result of shld
+     264  undefined result of shrd
+     256  computed from a flag that already differed
+      37  undefined result of bsr
+      23  undefined result of bsf
+      18  loaded a saved flags word, only flag bits differ
+a flag differs because of
+   18712  left undefined
+   12622  differed before, not written
+    1022  computed from an undefined result
+      71  computed from a flag that already differed
+      34  differed before, shift by a count of zero

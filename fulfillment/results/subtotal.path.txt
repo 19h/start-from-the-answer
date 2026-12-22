@@ -1,0 +1,5 @@
+Recorded inputs: {'stock1': 2, 'price1': 1499, 'requested2': 6, 'price2': 725, 'requested4': 3, 'price4': 399}
+Path expression (unsigned 64-bit):
+price1*stock1 + price2*requested2 + price4*requested4
+Observed result: 8545
+Input-to-output instructions: 445 Arithmetic: 6

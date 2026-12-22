@@ -1,0 +1,7 @@
+step	pc	operation	value	expression
+110376	6a456d	imul rdx	2998	price1*stock1
+110819	64e907	add rdi,rdx	2998	price1*stock1
+178495	6a456d	imul rdx	4350	price2*requested2
+178938	64e907	add rdi,rdx	7348	price1*stock1 + price2*requested2
+270557	6a456d	imul rdx	1197	price4*requested4
+271000	64e907	add rdi,rdx	8545	price1*stock1 + price2*requested2 + price4*requested4

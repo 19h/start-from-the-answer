@@ -1,0 +1,7 @@
+#!/bin/sh
+# No loader or separately compiled raw fixture is used.
+set -eu
+here=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
+exec "$here/../../experiment/target/release/fib-trace" "$here/checkout.snapshot.elf" \
+    --start 0x400957 --stop 0x400ada --reg rdi=0x400d9c \
+    --stub 0x400840 --result 0x4022b0:8 "$@"

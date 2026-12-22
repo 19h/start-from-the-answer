@@ -1,0 +1,37 @@
+$ python anatomy.py $T/10.trace rbx 211488 211524
+ 211488 V 68e587  mov rcx,[rbp]                      
+ 211489 V 68e58c  mov r11,[rbp+8]                    r11=22
+ 211490 . 68e590  btr rdx,85h                        
+ 211491 . 68e595  ror dx,cl                          rdx=a800
+ 211492 V 68e598  add rcx,r11                        rcx=37
+ 211493 . 68e59b  cwd                                rdx=ffff
+ 211494 V 68e59d  mov [rbp+8],rcx                    
+ 211495 A 68e5a1  pushfq                             rsp=effdd8
+ 211496 . 68e5a2  sub rdx,0FFFFFFFFA79BF6A4h         rdx=5865095b
+ 211497 A 68e5a9  pop qword ptr [rbp]                rsp=effde0
+ 211498 . 68e5ad  bswap dx                           
+ 211499 A 68e5b0  mov edx,[rbx]                      rdx=3f11a8b2
+ 211500 A 68e5b2  add rbx,4                          rbx=671192
+ 211501 . 68e5b9  cmp r10d,6BBF7A84h                 
+ 211502 . 68e5c0  test r8b,al                        
+ 211503 A 68e5c3  xor edx,edi                        rdx=c0c12793
+ 211504 . 68e5c5  clc                                
+ 211505 A 68e5c6  rol edx,1                          rdx=81824f27
+ 211506 A 68e5c8  neg edx                            rdx=7e7db0d9
+ 211507 . 68e5ca  clc                                
+ 211508 . 68e5cb  cmp r12d,95DA9659h                 
+ 211509 A 68e5d2  xor edx,7E7BA6B2h                  rdx=6166b
+ 211510 . 68e5d8  test ax,r9w                        
+ 211511 . 68e5dc  test r14w,0BADCh                   
+ 211512 A 68e5e2  not edx                            rdx=fff9e994
+ 211513 A 68e5e4  push rdi                           rsp=effdd8
+ 211514 . 68e5e5  dec dil                            rdi=ffd08f20
+ 211515 A 68e5e8  xor [rsp],edx                      
+ 211516 . 68e5eb  movzx rdi,r12w                     rdi=0
+ 211517 . 68e5ef  test r9b,r15b                      
+ 211518 A 68e5f2  pop rdi                            rsp=effde0 rdi=2966b5
+ 211519 C 68e5f3  movsxd rdx,edx                     rdx=fffffffffff9e994
+ 211520 . 68e5f6  test dl,dl                         
+ 211521 C 68e5f8  add r10,rdx                        r10=62cf1b
+ 211522 C 68e5fb  jmp near ptr 0000000000614810h     
+ 211523 C 614810  jmp r10

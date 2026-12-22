@@ -1,0 +1,2 @@
+$ python cutpoints.py whole 4
+4 rounds in one piece: equal, 5.14 s

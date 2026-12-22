@@ -1,0 +1,36 @@
+# Builds and environments
+target/
+.venv/
+__pycache__/
+.ruff_cache/
+examples/mini/Cargo.lock
+examples/toy.o
+examples/uc_trace
+
+# Recordings, and memory saved with --dump
+*.trace
+fulfillment/mixed.out
+
+# Tables that the scripts write again, several hundred MB for a full run
+experiment/*.inputs.tsv
+experiment/*.address.tsv
+experiment/[0-9]*.dispatch.tsv
+experiment/*.ops.tsv
+!experiment/fact5.value.ops.tsv
+experiment/[0-9]*.value.tsv
+!experiment/10.value.tsv
+fulfillment/orders/*
+!fulfillment/orders/mixed.bin
+fulfillment/payload/orders/
+fulfillment/recapture/
+fulfillment/**/results/*.inputs.tsv
+fulfillment/**/results/*.ops.tsv
+fulfillment/**/results/*-branch.tsv
+fulfillment/**/results/*-due.tsv
+fulfillment/**/results/subtotal.tsv
+fulfillment/**/results/savings.tsv
+fulfillment/**/results/grams.tsv
+fulfillment/**/results/backordered.tsv
+fulfillment/**/results/freight.tsv
+fulfillment/**/results/applied.tsv
+fulfillment/**/results/due.tsv

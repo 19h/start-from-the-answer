@@ -1,0 +1,2 @@
+$ python mini_slice.py $T/mixed.trace 0x4022b0:8
+403518 executed, 79566 supply 0x4022b0:8

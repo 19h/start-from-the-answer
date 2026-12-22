@@ -1,0 +1,8 @@
+# Fixed path, steps 21726..50918 (exclusive), concrete memory addresses
+# Symbols are live values at first read, not necessarily function arguments.
+s0: u64 = 1  # [0xeffdf0] at step 21726
+
+result: u64 = s0
+# Observed inputs give 1. Checked 57 register/read values.
+
+

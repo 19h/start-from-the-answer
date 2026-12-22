@@ -1,0 +1,21 @@
+step	pc	operation	value	expression
+64481	6a26a9	imul rdx	5000	price1*requested1
+67044	6e8776	add rdi,rbx	5000	price1*requested1
+100358	6322d9	add r8,rbp	5008	8 + price1*requested1
+103811	630d5f	shr r8,cl	313	Concat(0, Extract(63, 4, 8 + price1*requested1))
+104548	706290	add r8,rdx	313	Concat(0, Extract(63, 4, 8 + price1*requested1))
+120751	6df241	not rsi	18446744073709546615	18446744073709551615 + 18446744073709551615*price1*requested1
+120752	6df244	not rax	18446744073709546615	18446744073709551615 + 18446744073709551615*price1*requested1
+120755	6df24e	or rsi,rax	18446744073709546615	18446744073709551615 + 18446744073709551615*price1*requested1
+120850	67139d	add r8,rbp	18446744073709546928	18446744073709551615 + 18446744073709551615*price1*requested1 + Concat(0, Extract(63, 4, 8 + price1*requested1))
+121031	6ba554	not rsi	4687	price1*requested1 + 18446744073709551615* Concat(0, Extract(63, 4, 8 + price1*requested1))
+121034	6ba55c	not r10	4687	price1*requested1 + 18446744073709551615* Concat(0, Extract(63, 4, 8 + price1*requested1))
+121036	6ba562	and rsi,r10	4687	price1*requested1 + 18446744073709551615* Concat(0, Extract(63, 4, 8 + price1*requested1))
+202324	604478	add r8,rdx	5282	595 + price1*requested1 + 18446744073709551615* Concat(0, Extract(63, 4, 8 + price1*requested1))
+204862	6ae8dd	not r8	18446744073709546333	18446744073709551020 + 18446744073709551615*price1*requested1 + Concat(0, Extract(63, 4, 8 + price1*requested1))
+204866	6ae8ec	not rsi	18446744073709546333	18446744073709551020 + 18446744073709551615*price1*requested1 + Concat(0, Extract(63, 4, 8 + price1*requested1))
+204867	6ae8ef	or r8,rsi	18446744073709546333	18446744073709551020 + 18446744073709551615*price1*requested1 + Concat(0, Extract(63, 4, 8 + price1*requested1))
+204962	6de4b7	add r8,rdx	18446744073709546333	18446744073709551020 + credit + 18446744073709551615*price1*requested1 + Concat(0, Extract(63, 4, 8 + price1*requested1))
+205131	6ba4ac	not r8	5282	595 + 18446744073709551615*credit + price1*requested1 + 18446744073709551615* Concat(0, Extract(63, 4, 8 + price1*requested1))
+205133	6ba4b2	not rsi	5282	595 + 18446744073709551615*credit + price1*requested1 + 18446744073709551615* Concat(0, Extract(63, 4, 8 + price1*requested1))
+205137	6ba4be	or r8,rsi	5282	595 + 18446744073709551615*credit + price1*requested1 + 18446744073709551615* Concat(0, Extract(63, 4, 8 + price1*requested1))

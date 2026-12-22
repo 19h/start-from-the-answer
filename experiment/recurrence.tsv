@@ -1,0 +1,11 @@
+step	rcx	r11	sum	in_value_slice
+31116	0	1	1	True
+53663	1	1	2	True
+76210	1	2	3	True
+98757	2	3	5	True
+121304	3	5	8	True
+143851	5	8	13	True
+166398	8	13	21	True
+188945	13	21	34	True
+211492	21	34	55	True
+234039	34	55	89	False

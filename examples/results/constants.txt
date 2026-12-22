@@ -1,0 +1,7 @@
+$ python constants.py $T/mixed.trace 0x4022b0:8 95265:rcx 98232:cl 336077:rax 338470:rax 354000:rcx
+  95265  add r9,rcx       rcx = 4                     22600 steps behind it
+  98232  shr r9,cl        cl = 3                     23086 steps behind it
+ 336077  mul rdx          rax = 2361183241434822607   74611 steps behind it
+ 338470  imul rdx         rax = 175                   75979 steps behind it
+ 354000  add rsi,rcx      rcx = 995                   79278 steps behind it
+the result has 79566 steps; 79286 of them (99.6%) are behind these constants

@@ -1,0 +1,2 @@
+$ python unloaded.py $T/packed.trace $L/payload/checkout.snapshot.elf
+411826 steps, 0 of them load memory that nobody filled

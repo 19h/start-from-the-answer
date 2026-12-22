@@ -1,0 +1,9 @@
+step	pc	operation	value	expression
+110376	6a456d	imul rdx	2998	price1*stock1
+133512	6157ad	add rdx,r11	3002	4 + price1*stock1
+135426	7487a4	shr rdx,cl	375	Concat(0, Extract(63, 3, 4 + price1*stock1))
+135941	69e0ba	add rdx,r11	375	Concat(0, Extract(63, 3, 4 + price1*stock1))
+270557	6a456d	imul rdx	1197	price4*requested4
+293693	6157ad	add rdx,r11	1201	4 + price4*requested4
+295607	7487a4	shr rdx,cl	150	Concat(0, Extract(63, 3, 4 + price4*requested4))
+296122	69e0ba	add rdx,r11	525	Concat(0, Extract(63, 3, 4 + price1*stock1)) + Concat(0, Extract(63, 3, 4 + price4*requested4))

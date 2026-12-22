@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+n=$1
+shift
+exec target/debug/fib-trace ultra --start 0x400738 --stop 0x400765 \
+  --reg rax="$n" --reg rbx="$n" --reg rbp="$n" --reg rdi=0x4008fd \
+  --stub 0x4006c0 --result rbx "$@"

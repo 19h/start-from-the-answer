@@ -1,0 +1,3 @@
+#!/bin/sh
+set -eu
+exec ../experiment/target/debug/fib-trace checkout.raw --start 0x400957 --stop 0x400ada --reg rdi=0x400d9c --load 0x4022c0:orders/mixed.bin --stub 0x400840 --result 0x4022b0:8 "$@"

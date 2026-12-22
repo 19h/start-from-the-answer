@@ -1,0 +1,27 @@
+$ python conditions.py $T/mixed.trace $L/checkout.raw 0x4022c0:$L/orders/mixed.bin $FIELDS
+   9446  6cf818 not 6cf740   count != 0
+  21716  6952e7 not 695205   0x4022c0 | member (32 bits) > (signed) 0
+  45291  691114 not 6911ec   stock1 < requested1
+  63027  64d0ad not 64d185   stock1 != 0
+  84088  6fb49f not 6fb577   eligible1 != 0
+  91455  6f4527 not 6f45ff   member != 0
+ 111758  6cdabc not 6cd9e4   4203240 != 0x4022c0 + 40*count
+ 127056  6911ec not 691114   stock2 >= requested2
+ 137536  64d0ad not 64d185   requested2 != 0
+ 158597  6fb577 not 6fb49f   eligible2 == 0
+ 169689  6cdabc not 6cd9e4   4203280 != 0x4022c0 + 40*count
+ 184987  691114 not 6911ec   stock3 < requested3
+ 202723  64d185 not 64d0ad   stock3 == 0
+ 213888  6cdabc not 6cd9e4   4203320 != 0x4022c0 + 40*count
+ 229186  6911ec not 691114   stock4 >= requested4
+ 239666  64d0ad not 64d185   requested4 != 0
+ 260727  6fb49f not 6fb577   eligible4 != 0
+ 268094  6f4527 not 6f45ff   member != 0
+ 288397  6cd9e4 not 6cdabc   4203360 == 0x4022c0 + 40*count
+ 299781  685668 not 685740   grams1*stock1 + grams2*requested2 + grams4*requested4 != 0
+ 311515  6ec5e4 not 60bf79   price1*stock1 + price2*requested2 + price4*requested4 - (u64((4 + price1*stock1)) // 8) - (u64((4 + price4*requested4)) // 8) > 7499
+ 324067  65bb8e not 65bc66   grams1*stock1 + grams2*requested2 + grams4*requested4 > 2000
+ 350355  6a3b4b not 6a3c23   express != 0
+ 365096  6535be not 653696   remote == 0
+ 378278  6528b5 not 6527d3   price1*stock1 + price2*requested2 + price4*requested4 - (u64((4 + price1*stock1)) // 8) - (u64((4 + price4*requested4)) // 8) > credit
+403518 steps, 25 branches

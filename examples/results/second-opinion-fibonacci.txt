@@ -1,0 +1,5 @@
+$ python second_opinion.py $T/10.trace $E/ultra rbx 0x4006c0=c3
+253841 of 253841 steps at the same address, final registers equal
+0 results of cpuid and rdtsc taken from the recording
+a register differs before 5635 steps, a flag before 18482
+needed for the result, an address or a jump: 0

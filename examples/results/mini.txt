@@ -1,0 +1,4 @@
+$ cargo run --release --manifest-path mini/Cargo.toml -- $E/ultra 10 $T/mini.trace
+$ cmp $T/mini.trace $T/10.trace && echo identical
+253841 steps, rbx = 55
+identical

@@ -1,0 +1,6 @@
+$ python junk.py $T/packed.trace 0x4022b0:8
+executed 411826
+value           85684  20.81%
++ addresses    150648  36.58%
++ control      217658  52.85%
+junk           194168  47.15%

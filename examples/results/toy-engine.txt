@@ -1,0 +1,5 @@
+$ python toy_engine.py $H toy.o
+f(0x12345678, 0x0badf00d) = 0x1de24685
+value slice:   64 of 228 instructions; input bytes it reads: 0; table cells it reads: 16
+with addresses: 192 of 228 instructions
+35 queries: x ^ y ^ 0x0 wrong on 19, x + y + 0x0 wrong on 0

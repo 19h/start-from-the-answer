@@ -1,0 +1,2 @@
+0x4022a8:8 at step 411826: 24 retained
+step 381100 at 0x68d87a: mov rbx,[rsi] rbx=0x4b0 | 1 linked execution(s)

@@ -1,0 +1,5 @@
+elapsed 10.003517407s pc a6a02e rax d628389 marker [e9, 34, cb, 28, 0]
+elapsed 20.004504873s pc a69500 rax 11 marker [e9, 34, cb, 28, 0]
+elapsed 30.005568523s pc a69490 rax 1475225c marker [e9, 34, cb, 28, 0]
+restored [e9, 34, cb, 28, 0] at 7ffff7bc8eab after 35.77762908s
+snapshot at 0x400957 after 35.821405141s

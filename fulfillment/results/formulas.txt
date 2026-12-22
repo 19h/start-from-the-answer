@@ -1,0 +1,14 @@
+Unsigned 64-bit arithmetic on observed paths. Line numbers start at one.
+output | full slice | input-to-output | arithmetic | observed | expression
+subtotal | 6347 | 445 | 6 | 8545 | (price1*stock1 + price2*requested2 + price4*requested4)
+savings | 62821 | 445 | 8 | 525 | ((u64((4 + price1*stock1)) // 8) + (u64((4 + price4*requested4)) // 8))
+grams | 6714 | 445 | 6 | 3830 | (grams1*stock1 + grams2*requested2 + grams4*requested4)
+backordered | 3877 | 441 | 16 | 3 | (requested1 + requested3 - stock1 - stock3)
+freight | 79434 | 502 | 13 | 1345 | (995 + 175*(u64((-1001 + grams1*stock1 + grams2*requested2 + grams4*requested4)) // 1000))
+applied | 24 | 24 | 0 | 1200 | credit
+due | 79566 | 1214 | 40 | 8165 | (995 - credit + price1*stock1 + price2*requested2 + price4*requested4 - (u64((4 + price1*stock1)) // 8) - (u64((4 + price4*requested4)) // 8) + 175*(u64((-1001 + grams1*stock1 + grams2*requested2 + grams4*requested4)) // 1000))
+guest-due | 81754 | 942 | 34 | 8690 | (995 - credit + price1*stock1 + price2*requested2 + price4*requested4 + 175*(u64((-1001 + grams1*stock1 + grams2*requested2 + grams4*requested4)) // 1000))
+stock-due | 77343 | 1206 | 40 | 9652 | (995 - credit + price1*requested1 + price2*requested2 + price4*requested4 - (u64((4 + price1*requested1)) // 8) - (u64((4 + price4*requested4)) // 8) + 175*(u64((-1001 + grams1*requested1 + grams2*requested2 + grams4*requested4)) // 1000))
+credit-due | 79558 | 1206 | 40 | 1345 | (995 + 175*(u64((-1001 + grams1*stock1 + grams2*requested2 + grams4*requested4)) // 1000))
+remote-due | 84353 | 1229 | 41 | 8615 | (1445 - credit + price1*stock1 + price2*requested2 + price4*requested4 - (u64((4 + price1*stock1)) // 8) - (u64((4 + price4*requested4)) // 8) + 175*(u64((-1001 + grams1*stock1 + grams2*requested2 + grams4*requested4)) // 1000))
+bulk-due | 31748 | 345 | 20 | 5282 | (595 - credit + price1*requested1 - (u64((8 + price1*requested1)) // 16))

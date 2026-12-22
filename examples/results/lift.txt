@@ -1,0 +1,11 @@
+$ python mini_lift.py $T/10.trace rbx 21726
+  31116  add rcx,r11      s0 + s1
+  53663  add rcx,r11      s1 + 2*s0
+  76210  add rcx,r11      2*s1 + 3*s0
+  98757  add rcx,r11      3*s1 + 5*s0
+ 121304  add rcx,r11      5*s1 + 8*s0
+ 143851  add rcx,r11      8*s1 + 13*s0
+ 166398  add rcx,r11      13*s1 + 21*s0
+ 188945  add rcx,r11      21*s1 + 34*s0
+ 211492  add rcx,r11      34*s1 + 55*s0
+result  34*s1 + 55*s0   with s0 = 1, s1 = 0

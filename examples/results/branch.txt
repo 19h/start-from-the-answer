@@ -1,0 +1,59 @@
+$ python branch.py $T/10.trace $T/11.trace 235478
+step 245787: jmp r10  ->  67619d or 635def
+ 235478  6922b0  add eax,edx              rax=ffffffff flags=86                rax=0 flags=57
+ 235687  64cdd4  not r11d                 r11=0                                r11=ffffffff
+ 235688  64cdd7  not ecx                  rcx=0                                rcx=ffffffff
+ 235692  64cde1  and r11d,ecx             flags=46                             flags=86
+ 235984  6d72fa  not rcx                  rcx=ffffffffffffff79                 rcx=ffffffffffffffa8
+ 235985  6d72fd  not r9                   r9=ffffffffffffff79                  r9=ffffffffffffffa8
+ 236152  6541fe  not r9                   r9=86                                r9=57
+ 236153  654201  and rcx,r9               rcx=4 flags=2                        rcx=15 flags=2
+ 236387  64195d  not r8                   r8=ffffffffffffffb9                  r8=ffffffffffffff79
+ 236390  641968  or r11,r8                r11=ffffffffffffffbd flags=86        r11=ffffffffffffff7d flags=86
+ 236573  60fd2c  not r11                  r11=42                               r11=82
+ 236576  60fd39  not r8                   r8=42                                r8=82
+ 236683  62d2c0  add rcx,r11              rcx=46 flags=2                       rcx=97 flags=2
+ 240991  6f375d  not rcx                  rcx=ffffffffffffffb9                 rcx=ffffffffffffff68
+ 240993  6f3763  or rax,rcx               rax=ffffffffffffffff flags=86        rax=ffffffffffffff7f flags=82
+ 241163  6c094f  not rbx                  rbx=0                                rbx=80
+ 241164  6c0952  not r11                  r11=0                                r11=80
+ 241165  6c0955  and rbx,r11              flags=46                             flags=2
+ 241433  6a7d6d  not rax                  rax=ffffffffffffffb9                 rax=ffffffffffffff68
+ 241435  633afc  not rcx                  rcx=ffffffffffffffb9                 rcx=ffffffffffffff68
+ 241595  640345  not r11                  r11=46                               r11=97
+ 241859  69ffc3  not rbx                  rbx=ffffffffffffffb9                 rbx=fffffffffffffffd
+ 241861  69ffc8  not r11                  r11=ffffffffffffffb9                 r11=fffffffffffffffd
+ 242169  6e07a2  not r11                  r11=46                               r11=2
+ 242170  6e07a5  and rbx,r11              rbx=46                               rbx=2
+ 242393  62330e  not r11                  r11=ffffffffffffffb9                 r11=fffffffffffffffd
+ 242488  686ebb  not r11                  r11=ffffffffffffffb9                 r11=fffffffffffffffd
+ 242489  686ebe  and rbx,r11              rbx=0 flags=46                       rbx=44 flags=6
+ 242739  6c7fc8  not rcx                  rcx=ffffffffffffffff                 rcx=ffffffffffffffbb
+ 242742  6e5151  or rax,rcx               rax=ffffffffffffffff flags=86        rax=ffffffffffffffbf flags=82
+ 242918  695070  not rbx                  rbx=0                                rbx=40
+ 242920  695078  not r11                  r11=0                                r11=40
+ 242923  695081  and rbx,r11              flags=46                             flags=2
+ 243017  654c8c  shr rax,cl               rax=0 flags=46                       rax=1 flags=2
+ 243183  653448  add r9,rdi               r9=ffffffffffffffff flags=86         r9=0 flags=57
+ 243507  650136  not rax                  rax=0                                rax=ffffffffffffffff
+ 243508  650139  not rcx                  rcx=0                                rcx=ffffffffffffffff
+ 243511  650141  or rax,rcx               flags=46                             flags=86
+ 243595  686c97  not rax                  rax=ffffffffffffffff                 rax=0
+ 243598  686c9e  or rax,rcx               rax=ffffffffffffffff flags=86        rax=ffffffffff9e3bc6 flags=86
+ 243769  681a10  not rax                  rax=0                                rax=61c439
+ 243772  681a18  not rcx                  rcx=0                                rcx=61c439
+ 243773  681a1b  or rax,rcx               flags=46                             flags=6
+ 243995  633a99  not rax                  rax=0                                rax=ffffffffffffffff
+ 243999  633aa6  or rax,rcx               rax=ffffffffff9e3c9e flags=82        rax=ffffffffffffffff flags=86
+ 244169  6ea6ef  not rax                  rax=61c361                           rax=0
+ 244172  6ea6f7  not rcx                  rcx=61c361                           rcx=0
+ 244176  6ea703  or rax,rcx               flags=2                              flags=46
+ 244269  689d75  add r9,rdi               r9=61c361 flags=2                    r9=61c439 flags=6
+ 244425  6d72aa  add r9,rdi               r9=61c361 flags=2                    r9=61c439 flags=6
+ 245760  62b83d  sub r8,rdx               flags=2                              flags=6
+ 245770  680d53  xor ecx,r8d              rcx=30fa2f57 flags=2                 rcx=34fadd5b flags=2
+ 245771  680d56  dec ecx                  rcx=30fa2f56 flags=6                 rcx=34fadd5a flags=6
+ 245773  680d59  ror ecx,10h              rcx=2f5630fa flags=6                 rcx=dd5a34fa flags=7
+ 245775  680d5d  xor ecx,76FF34FAh        rcx=59a90400 flags=6                 rcx=aba50000 flags=86
+ 245777  680d66  bswap ecx                rcx=4a959                            rcx=a5ab
+ 245786  680d7e  add r10,rcx              r10=67619d flags=2                   r10=635def flags=2

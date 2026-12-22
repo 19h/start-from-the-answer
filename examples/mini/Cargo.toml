@@ -1,0 +1,13 @@
+[package]
+name = "mini"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+goblin = "0.10.7"
+rax = { path = "../../rax", default-features = false }
+vm-memory = { version = "=0.17.1", features = ["backend-mmap"] }
+
+[patch.crates-io]
+linux-loader = { path = "../../linux-loader" }
+vm-memory = { path = "../../rax/vendor/vm-memory" }

@@ -1,0 +1,14 @@
+step	pc	operation	value	expression
+111689	72996f	imul rdx	1700	grams1*stock1
+112838	707d52	add rdi,rdx	1700	grams1*stock1
+179808	72996f	imul rdx	1680	grams2*requested2
+180957	707d52	add rdi,rdx	3380	grams1*stock1 + grams2*requested2
+271870	72996f	imul rdx	450	grams4*requested4
+273019	707d52	add rdi,rdx	3830	grams1*stock1 + grams2*requested2 + grams4*requested4
+351175	70d3ac	add rbx,rdx	2829	18446744073709550615 + grams1*stock1 + grams2*requested2 + grams4*requested4
+352718	66ecec	shr rbx,cl	353	Concat(0, Extract(63, 3, 18446744073709550615 + grams1*stock1 + grams2*requested2 + grams4*requested4))
+353228	6376f2	mul rdx	45	Extract(127, 64, 2361183241434822607* Concat(0, Extract(63, 3, 18446744073709550615 + grams1*stock1 + grams2*requested2 + grams4*requested4)))
+353537	6e9491	shr rbx,cl	2	Concat(0, Extract(127, 68, 2361183241434822607* Concat(0, Extract(63, 3, 18446744073709550615 + grams1*stock1 + grams2*requested2 + grams4*requested4))))
+355370	67279d	imul rdx	350	175* Concat(0, Extract(127, 68, 2361183241434822607* Concat(0, Extract(63, 3, 18446744073709550615 + grams1*stock1 + grams2*requested2 + grams4*requested4))))
+355752	73694e	add rbx,rdx	350	175* Concat(0, Extract(127, 68, 2361183241434822607* Concat(0, Extract(63, 3, 18446744073709550615 + grams1*stock1 + grams2*requested2 + grams4*requested4))))
+367250	65245b	add rcx,rdx	1345	995 + 175* Concat(0, Extract(127, 68, 2361183241434822607* Concat(0, Extract(63, 3, 18446744073709550615 + grams1*stock1 + grams2*requested2 + grams4*requested4))))

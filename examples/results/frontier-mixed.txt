@@ -1,0 +1,6 @@
+$ python frontier.py $T/mixed.trace $L/checkout.raw 0x4022b0:8
+79566 steps kept. The walk ends at 137 bytes of registers and flags, and at 12422 bytes of memory:
+  r-x            185 bytes   400348+b9
+  rw-            168 bytes   4022c0+18, 4022e0+58, 402340+10, 402360+28
+  r-x          12068 bytes   38 pieces
+  no segment       1 bytes   0+1

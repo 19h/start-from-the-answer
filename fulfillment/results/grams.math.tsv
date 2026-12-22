@@ -1,0 +1,7 @@
+step	pc	operation	value	expression
+74653	6eb98a	imul rdx	1700	grams1*stock1
+77965	70e88f	add rdi,rbx	1700	grams1*stock1
+149162	6eb98a	imul rdx	1680	grams2*requested2
+152474	70e88f	add rdi,rbx	3380	grams1*stock1 + grams2*requested2
+251292	6eb98a	imul rdx	450	grams4*requested4
+254604	70e88f	add rdi,rbx	3830	grams1*stock1 + grams2*requested2 + grams4*requested4

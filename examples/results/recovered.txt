@@ -1,0 +1,2 @@
+$ python recovered.py $H $L $T/work
+480 of 480 orders agree in all seven fields, 0 to 12 lines, 55,911 to 1,100,192 steps

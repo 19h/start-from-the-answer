@@ -1,0 +1,9 @@
+Recorded inputs: {'requested1': 5, 'price1': 1000, 'credit': 0}
+Path expression (unsigned 64-bit):
+595 +
+18446744073709551615*credit +
+price1*requested1 +
+18446744073709551615*
+Concat(0, Extract(63, 4, 8 + price1*requested1))
+Observed result: 5282
+Input-to-output instructions: 329 Arithmetic: 20

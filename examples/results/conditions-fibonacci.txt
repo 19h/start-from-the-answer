@@ -1,0 +1,15 @@
+$ python conditions.py $T/10.trace $E/ultra rax=n rbx=n rbp=n
+  14807  68f567 not 6fc04a   n (32 bits) > (signed) 0
+  42841  61c439 not 61c361   1 < (signed) n (32 bits)
+  65388  61c439 not 61c361   2 < (signed) n (32 bits)
+  87935  61c439 not 61c361   3 < (signed) n (32 bits)
+ 110482  61c439 not 61c361   4 < (signed) n (32 bits)
+ 133029  61c439 not 61c361   5 < (signed) n (32 bits)
+ 155576  61c439 not 61c361   6 < (signed) n (32 bits)
+ 178123  61c439 not 61c361   7 < (signed) n (32 bits)
+ 200670  61c439 not 61c361   8 < (signed) n (32 bits)
+ 223217  61c439 not 61c361   9 < (signed) n (32 bits)
+ 245764  61c361 not 61c439   10 >= (signed) n (32 bits)
+253841 steps, 11 branches
+assumed: step 3025 add [rax],al writes at 0xa, which depends on n
+assumed: step 3026 add [rax],al writes at 0xa, which depends on n

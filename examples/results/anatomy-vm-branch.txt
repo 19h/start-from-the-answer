@@ -1,0 +1,26 @@
+$ python anatomy.py $T/mixed.trace 0x4022b0:8 378278 378303
+ 378278 A 6c22c8  mov ecx,[rbp]                      rcx=4a3ce5fe
+ 378279 A 6c22cc  add rbp,4                          rbp=6528b9
+ 378280 . 6c22d3  test dx,0DC59h                     
+ 378281 A 6c22d8  xor ecx,r10d                       rcx=4a59cd4b
+ 378282 C 6c22db  jmp near ptr 000000000069EA95h     
+ 378283 A 69ea95  inc ecx                            rcx=4a59cd4c
+ 378284 C 69ea97  jmp near ptr 00000000006CA8D5h     
+ 378285 A 6ca8d5  ror ecx,1                          rcx=252ce6a6
+ 378286 . 6ca8d7  cmp r8w,r14w                       
+ 378287 A 6ca8db  neg ecx                            rcx=dad3195a
+ 378288 C 6ca8dd  jmp near ptr 000000000062F92Dh     
+ 378289 A 62f92d  add ecx,2527FA48h                  rcx=fffb13a2
+ 378290 . 62f933  test cx,0AD87h                     
+ 378291 A 62f938  push r10                           rsp=effdd8
+ 378292 . 62f93a  rcl r10,cl                         r10=194a2d400000000
+ 378293 A 62f93d  xor [rsp],ecx                      
+ 378294 A 62f940  pop r10                            rsp=effde0 r10=ff9e3b17
+ 378295 C 62f942  jmp near ptr 00000000006B7D09h     
+ 378296 C 6b7d09  movsxd rcx,ecx                     rcx=fffffffffffb13a2
+ 378297 . 6b7d0c  cmp ax,279Ah                       
+ 378298 . 6b7d10  clc                                
+ 378299 . 6b7d11  cmc                                
+ 378300 C 6b7d12  add rdi,rcx                        rdi=67365a
+ 378301 C 6b7d15  jmp near ptr 0000000000661121h     
+ 378302 C 661121  jmp rdi

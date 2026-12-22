@@ -1,0 +1,36 @@
+# Fixed path, steps 21726..479311 (exclusive), concrete memory addresses
+# Symbols are live values at first read, not necessarily function arguments.
+s0: u64 = 1  # [0xeffdf0] at step 21726
+s1: u64 = 0  # [0xeffe18] at step 22342
+
+result: u64 = 4181*s1 + 6765*s0
+# Observed inputs give 6765. Checked 1940 register/read values.
+
+# Candidate loop for this path, with simultaneous assignment
+# Initial x0 = s1, y0 = s0
+# Loop expression (u64): 4181*x0 + 6765*y0
+x, y = x0, y0
+repeat 19 times:
+    t = u64(x + y)
+    x, y = y, t
+return t
+
+# 31116  add rcx,r11  =>  s0 + s1
+# 53663  add rcx,r11  =>  s1 + 2*s0
+# 76210  add rcx,r11  =>  2*s1 + 3*s0
+# 98757  add rcx,r11  =>  3*s1 + 5*s0
+# 121304  add rcx,r11  =>  5*s1 + 8*s0
+# 143851  add rcx,r11  =>  8*s1 + 13*s0
+# 166398  add rcx,r11  =>  13*s1 + 21*s0
+# 188945  add rcx,r11  =>  21*s1 + 34*s0
+# 211492  add rcx,r11  =>  34*s1 + 55*s0
+# 234039  add rcx,r11  =>  55*s1 + 89*s0
+# 256586  add rcx,r11  =>  89*s1 + 144*s0
+# 279133  add rcx,r11  =>  144*s1 + 233*s0
+# 301680  add rcx,r11  =>  233*s1 + 377*s0
+# 324227  add rcx,r11  =>  377*s1 + 610*s0
+# 346774  add rcx,r11  =>  610*s1 + 987*s0
+# 369321  add rcx,r11  =>  987*s1 + 1597*s0
+# 391868  add rcx,r11  =>  1597*s1 + 2584*s0
+# 414415  add rcx,r11  =>  2584*s1 + 4181*s0
+# 436962  add rcx,r11  =>  4181*s1 + 6765*s0

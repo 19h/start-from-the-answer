@@ -1,0 +1,10 @@
+$ python decisions.py
+01h      a < b, unsigned   True
+40h      a == 0            True
+40h      a == 0, by cmp    True
+41h      a <= b, unsigned  True
+         a <  b instead    False
+80h,800h i < n, signed     True
+         i == n instead    False
+credit 1200, 8019, 8020, 9000: 0x6528b5 0x6528b5 0x6527d3 0x6527d3
+stock 2 and 3, requested 3:    0x691114 0x6911ec

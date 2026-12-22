@@ -1,0 +1,2 @@
+$ python cutpoints.py cuts 80
+80 rounds: 459 of 459 intermediate values proven, 459 queries, digest equal, 1.75 s

@@ -1,0 +1,5 @@
+12 rendered expressions match across the two VM builds.
+30 cases.tsv rows match excluding step counts.
+39 credit-probes.tsv rows match excluding step counts.
+84 of 84 held-out fields matched on the mixed path.
+All four first divergent transfers used RET.

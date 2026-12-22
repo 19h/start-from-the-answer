@@ -1,0 +1,3 @@
+0x402290:8 at step 403518: 6714 retained
+step 254604 at 0x70e88f: add rdi,rbx rdi=0xef6 | 3 linked execution(s)
+   rdi=0x6a4 -> rdi=0xd34 -> rdi=0xef6

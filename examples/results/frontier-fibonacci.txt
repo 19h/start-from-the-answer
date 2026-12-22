@@ -1,0 +1,4 @@
+$ python frontier.py $T/10.trace $E/ultra rbx rax rbx rbp
+4180 steps kept. The walk ends at 25 bytes of registers and flags, and at 1036 bytes of memory:
+  r-x           1036 bytes   643b82+e1, 68f567+10d, 6fbcb1+21e
+16 of 24 input bytes not reached: rax, rbp

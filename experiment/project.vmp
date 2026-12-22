@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Document>
+    <Protection InputFileName="fibonacci" Options="32768" RunParameters="">
+        <Folders />
+        <Procedures>
+            <Procedure MapAddress='VMProtectMarker &quot;fibonacci&quot;' Options="1" />
+        </Procedures>
+        <Messages />
+    </Protection>
+    <DLLBox />
+    <Script>
+        <![CDATA[]]>
+    </Script>
+</Document>

@@ -1,0 +1,27 @@
+$ python anatomy.py $T/1.trace rbx 16593 16619
+  16593 V 6e6a37  mov r9d,[r8]                       r9=22a544
+  16594 . 6e6a3a  rol dil,cl                         rdi=30
+  16595 . 6e6a3d  sbb di,0BAEEh                      rdi=4542
+  16596 A 6e6a42  add r8,4                           r8=68f60a
+  16597 . 6e6a49  movsx edi,cx                       rdi=ffffffff
+  16598 . 6e6a4c  test r12b,dil                      
+  16599 V 6e6a4f  xor r9d,ebx                        r9=100
+  16600 . 6e6a52  ror di,81h                         
+  16601 . 6e6a56  rcl di,8Bh                         
+  16602 V 6e6a5a  ror r9d,0Ah                        r9=40000000
+  16603 . 6e6a5e  rcr di,2Ch                         rdi=ffffffef
+  16604 V 6e6a62  bswap r9d                          r9=40
+  16605 V 6e6a65  rol r9d,1Bh                        r9=2
+  16606 V 6e6a69  dec r9d                            r9=1
+  16607 . 6e6a6c  xadd dil,dil                       rdi=ffffffde
+  16608 V 6e6a70  push rbx                           rsp=effdd8
+  16609 . 6e6a71  inc di                             rdi=ffffffdf
+  16610 V 6e6a74  xor [rsp],r9d                      
+  16611 . 6e6a78  movzx rdi,cx                       rdi=ffff
+  16612 . 6e6a7c  and dil,7Ch                        rdi=ff7c
+  16613 V 6e6a80  pop rbx                            rbx=22a445 rsp=effde0
+  16614 . 6e6a81  ror dil,0D3h                       rdi=ff8f
+  16615 . 6e6a85  bt di,ax                           
+  16616 . 6e6a89  bt di,0A1h                         
+  16617 A 6e6a8e  sub r11,4                          r11=effff4
+  16618 V 6e6a95  mov [r11],r9d

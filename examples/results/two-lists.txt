@@ -1,0 +1,5 @@
+$ diff $T/unprotected.txt $T/protected.txt
+1a2
+> 0x4022c0 | member (32 bits) > (signed) 0
+23a25
+> price1*stock1 + price2*requested2 + price4*requested4 - (u64((4 + price1*stock1)) // 8) - (u64((4 + price4*requested4)) // 8) > credit

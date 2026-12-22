@@ -1,0 +1,2 @@
+$ FIB=fibonacci fib 10 --stub 0x4006e0
+70 steps result=55

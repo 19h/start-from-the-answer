@@ -1,0 +1,2 @@
+ret -> 0x61ea31 vs 0x6a4642 at step 129782: 31974 retained
+step 129779 at 0x69d792: add rbx,rdi rbx=0x61ea31 | 1 linked execution(s)

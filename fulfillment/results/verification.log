@@ -1,0 +1,8 @@
+cd ../experiment && cargo build --locked
+    Finished `dev` profile [unoptimized] target(s) in 0.04s
+mkdir -p results
+../experiment/.venv/bin/python cases.py
+../experiment/.venv/bin/python check.py
+../experiment/.venv/bin/python slices.py
+../experiment/.venv/bin/python analyze.py
+../experiment/.venv/bin/python credit_probe.py

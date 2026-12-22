@@ -1,0 +1,17 @@
+Recorded inputs: {'stock1': 2, 'price1': 1499, 'grams1': 850, 'requested2': 6, 'price2': 725, 'grams2': 280, 'requested4': 3, 'price4': 399, 'grams4': 150}
+Path expression (unsigned 64-bit):
+995 +
+175*
+Concat(0,
+       Extract(127,
+               68,
+               2361183241434822607*
+               Concat(0,
+                      Extract(63,
+                              3,
+                              18446744073709550615 +
+                              grams1*stock1 +
+                              grams2*requested2 +
+                              grams4*requested4))))
+Observed result: 1345
+Input-to-output instructions: 1182 Arithmetic: 40

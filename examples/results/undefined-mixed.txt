@@ -1,0 +1,16 @@
+$ python undefined.py $T/mixed.trace $L/checkout.raw 0x400840=c3 0x4022c0:$L/orders/mixed.bin
+403518 of 403518 steps
+a register differs because of
+     920  undefined result of bswap
+     304  computed from a flag that already differed
+     298  undefined result of shrd
+     238  undefined result of shld
+      20  undefined result of bsf
+      20  loaded a saved flags word, only flag bits differ
+      19  undefined result of bsr
+a flag differs because of
+   19873  left undefined
+   12837  differed before, not written
+     868  computed from an undefined result
+     118  computed from a flag that already differed
+      30  differed before, shift by a count of zero

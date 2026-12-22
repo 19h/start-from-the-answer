@@ -1,0 +1,2 @@
+jmp rdi -> 0x644cc1 vs 0x6f0bb5 at step 91476: 21879 retained
+step 91475 at 0x615ee9: add rdi,rsi rdi=0x644cc1 | 1 linked execution(s)

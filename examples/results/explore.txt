@@ -1,0 +1,43 @@
+$ python explore.py $H $L $T/work
+   9446  count != 0                                     count 4 -> 0                       parts at 9468; due 0
+  21716  0x4022c0 | member (32 bits) > (signed) 0       no order found
+  45291  stock1 < requested1                            stock1 2 -> 966656                 parts at 45321; due 9652
+  63027  stock1 != 0                                    stock1 2 -> 0                      parts at 63060; due 5962
+  84088  eligible1 != 0                                 eligible1 1 -> 0                   parts at 84112; due 8540
+  91455  member != 0                                    member 1 -> 0                      parts at 91476; due 8690
+ 111758  4203240 != 0x4022c0 + 40*count                 count 4 -> 1                       parts at 111782; due 3013
+ 127056  stock2 >= requested2                           stock2 6 -> 0                      parts at 127086; due 4235
+ 137536  requested2 != 0                                no order found
+ 158597  eligible2 == 0                                 eligible2 0 -> 1                   parts at 158621; due 8216
+ 169689  4203280 != 0x4022c0 + 40*count                 count 4 -> 2                       parts at 169713; due 7713
+ 184987  stock3 < requested3                            stock3 0 -> 532480                 parts at 185017; due 12713
+ 202723  stock3 == 0                                    stock3 0 -> 1                      parts at 202756; due 10352
+ 213888  4203320 != 0x4022c0 + 40*count                 count 4 -> 3                       parts at 213912; due 7713
+ 229186  stock4 >= requested4                           stock4 3 -> 0                      parts at 229216; due 7713
+ 239666  requested4 != 0                                no order found
+ 260727  eligible4 != 0                                 eligible4 1 -> 0                   parts at 260751; due 8315
+ 268094  member != 0                                    no order found
+ 288397  4203360 == 0x4022c0 + 40*count                 count 4 -> 12                      parts at 288421; due 8173
+ 299781  grams1*stock1 + gr ... ams4*requested4 != 0    no order found
+ 311515  price1*stock1 + pr ... sted4)) // 8) > 7499    price1 1499 -> 512                 parts at 311536; due 7033
+ 324067  grams1*stock1 + gr ... s4*requested4 > 2000    grams1 850 -> 128, grams2 280 -> 43 parts at 324102; due 7815
+ 350355  express != 0                                   express 1 -> 0                     parts at 350379; due 7170
+ 365096  remote == 0                                    remote 0 -> 1                      parts at 365126; due 8615
+ 378278  price1*stock1 + pr ... ed4)) // 8) > credit    credit 1200 -> 524288              parts at 378302; due 1345
+25 branches, 20 orders written by z3, 20 parted where predicted
+
+9 orders in total, 14 branch sites
+  both ways  6cf818: count != 0 | 6cf740: count == 0
+  ONE WAY    6952e7: 0x4022c0 | member (32 bits) > (signed) 0
+  both ways  691114: stock1 < requested1 | 6911ec: stock2 >= requested2
+  both ways  64d0ad: stock1 != 0 | 64d185: stock3 == 0
+  both ways  6fb49f: eligible1 != 0 | 6fb577: eligible2 == 0
+  both ways  6f4527: member != 0 | 6f45ff: member == 0
+  both ways  6cdabc: 4203240 != 0x4022c0 + 40*count | 6cd9e4: 4203360 == 0x4022c0 + 40*count
+  ONE WAY    685668: grams1*stock1 + gr ... ams4*requested4 != 0
+  both ways  6ec5e4: price1*stock1 + pr ... sted4)) // 8) > 7499 | 60bf79: price1*stock1 + pr ... ted4)) // 8) <= 7499
+  both ways  65bb8e: grams1*stock1 + gr ... s4*requested4 > 2000 | 65bc66: grams1*stock1 + gr ... 4*requested4 <= 2000
+  both ways  6a3b4b: express != 0 | 6a3c23: express == 0
+  both ways  6535be: remote == 0 | 653696: remote != 0
+  both ways  6528b5: price1*stock1 + pr ... ed4)) // 8) > credit | 6527d3: count <= credit
+  both ways  6e00d8: stock1 <= 4 | 6e0000: stock1 > 4

@@ -1,0 +1,4 @@
+$ python unloaded.py $T/packed.trace $L/payload/checkout.snapshot.elf 0xc6b000:0xc9e000
+  31981  74048e  mov edi,[rdx]                   c7d140+4
+  42220  71d667  mov edi,[rdx]                   c7d020+4
+411826 steps, 2 of them load memory that nobody filled

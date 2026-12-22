@@ -1,0 +1,10 @@
+# Fixed path, steps 19184..30166 (exclusive), concrete memory addresses
+# Symbols are live values at first read, not necessarily function arguments.
+s0: u32 = 16800740  # rbx at step 19185
+s1: u32 = 0  # [0xeffe70] at step 21536
+
+result: u64 = Concat(4278166556 + s0, s1)
+# Observed inputs give 0. Checked 33 register/read values.
+
+
+# 19185  add ebx,0FEFFA41Ch  =>  4278166556 + s0

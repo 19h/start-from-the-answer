@@ -1,0 +1,7 @@
+step	pc	instruction	memory/bytes	post	consumers
+5	401011	dec edi		rdi=0x4	9
+9	401011	dec edi		rdi=0x3	13
+13	401011	dec edi		rdi=0x2	17
+17	401011	dec edi		rdi=0x1	21
+21	401011	dec edi		rflags=0x46	22
+22	0x401013	boundary		jne short 0000000000401009h -> 0x401015 vs 0x401009	

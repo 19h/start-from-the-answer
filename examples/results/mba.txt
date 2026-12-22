@@ -1,0 +1,5 @@
+$ python mba.py
+hidden:    + 89*(x | y) + 45*(x ^ y) - 100*(x & ~y) - 79*(~x & y)
+z3's simplify leaves 4 terms; linear: True
+recovered: 0 + 34*x + 55*y + 0*(x & y)
+z3, asked to confirm: unknown after 30.0 s

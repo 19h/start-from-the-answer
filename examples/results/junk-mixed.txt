@@ -1,0 +1,6 @@
+$ python junk.py $T/mixed.trace 0x4022b0:8
+executed 403518
+value           78953  19.57%
++ addresses    143727  35.62%
++ control      204784  50.75%
+junk           198734  49.25%

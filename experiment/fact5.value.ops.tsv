@@ -1,0 +1,12 @@
+step	pc	instruction	post	producers
+0	401000	mov eax,1	rax=0x1	
+3	401009	imul rax,rdi	rax=0x5	0
+5	401011	dec edi	rdi=0x4	
+7	401009	imul rax,rdi	rax=0x14	3,5
+9	401011	dec edi	rdi=0x3	5
+11	401009	imul rax,rdi	rax=0x3c	7,9
+13	401011	dec edi	rdi=0x2	9
+15	401009	imul rax,rdi	rax=0x78	11,13
+17	401011	dec edi	rdi=0x1	13
+19	401009	imul rax,rdi	rax=0x78	15,17
+24		boundary		19

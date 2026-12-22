@@ -1,0 +1,6 @@
+$ python completeness.py $H $L $T/work
+11 exploring orders: 11 correct, 9,523 bytecode addresses
+56 random orders: 56 correct, 2 to 39 branches each, 0 new bytecode addresses
+480 random orders: 480 correct, 55,911 to 648,791 steps
+decoy: member = 80000001h leaves the path at step 21740, 403627 steps instead of 403518, the same results
+the same on 200 random orders: 200 times the same results, always 109 steps longer

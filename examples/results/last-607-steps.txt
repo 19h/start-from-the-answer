@@ -1,0 +1,5 @@
+$ awk 'NR > 1 && $1 >= 21726 && $3 != "boundary" {n[$3]++} END {for (k in n) print n[k], k}' $E/10.value.tsv
+595 mov
+9 add
+2 pop
+1 push

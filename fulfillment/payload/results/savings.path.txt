@@ -1,0 +1,6 @@
+Recorded inputs: {'stock1': 2, 'price1': 1499, 'requested4': 3, 'price4': 399}
+Path expression (unsigned 64-bit):
+Concat(0, Extract(63, 3, 4 + price1*stock1)) +
+Concat(0, Extract(63, 3, 4 + price4*requested4))
+Observed result: 525
+Input-to-output instructions: 437 Arithmetic: 8

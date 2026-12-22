@@ -1,0 +1,10 @@
+$ fib 10 --bump 22343:rcx
+$ fib 10 --bump 21727:rcx
+$ fib 10 --bump 31117:rcx
+$ fib 10 --bump 211493:rcx
+$ fib 10 --bump 234040:rcx
+253841 steps result=89
+253841 steps result=110
+253841 steps result=89
+253841 steps result=56
+253841 steps result=55

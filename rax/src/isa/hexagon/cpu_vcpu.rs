@@ -1,0 +1,407 @@
+//! The architecture-neutral [`VCpu`] interface of the Hexagon vCPU.
+
+use super::*;
+use crate::isa::hexagon::fp::programmed_enables;
+
+/// Packets per `run` batch before the vCPU yields to its caller.
+const RUN_BATCH_PACKETS: u64 = 100_000;
+
+impl HexagonVcpu {
+    fn require_hvm_context(&self, present: bool) -> Result<()> {
+        if self.hardware.is_some() && !present {
+            return Err(Error::InvalidConfig(
+                "Hexagon hardware checkpoint lacks its system registers".into(),
+            ));
+        }
+        if self.hvm.is_some() && !present {
+            return Err(Error::InvalidConfig(
+                "Hexagon HVM checkpoint lacks its address space".into(),
+            ));
+        }
+        Ok(())
+    }
+
+    /// Executes (or resumes) one packet, counting it once it commits. A packet
+    /// suspended at an MMIO exit commits when it is resumed and completes.
+    pub(super) fn step_counted(&mut self) -> Result<Option<VcpuExit>> {
+        #[cfg(feature = "debug")]
+        if self.effects.initial.is_none()
+            && self.hardware.is_none()
+            && self.debugger.breakpoints.contains(&self.regs.pc())
+        {
+            return Ok(Some(VcpuExit::GdbBreakpoint {
+                addr: u64::from(self.regs.pc()),
+            }));
+        }
+        #[cfg(feature = "debug")]
+        let previous = self.packets;
+        let exit = if self.hardware.is_some() {
+            self.step_hardware()
+        } else if self.hvm.is_some() {
+            self.step_hvm()
+        } else {
+            self.step_packet_atomic()
+        }?;
+        #[cfg(feature = "debug")]
+        if exit.is_none() && self.debugger.stepping && previous != self.packets {
+            return Ok(Some(VcpuExit::GdbStep));
+        }
+        Ok(exit)
+    }
+}
+
+impl VCpu for HexagonVcpu {
+    fn kick_handle(&self) -> Option<std::sync::Arc<crate::vm::sync::VcpuKick>> {
+        Some(self.kick_handle())
+    }
+
+    #[cfg(feature = "debug")]
+    fn set_single_step(&mut self, enabled: bool) {
+        self.debugger.stepping = enabled;
+    }
+    #[cfg(feature = "debug")]
+    fn is_single_step(&self) -> bool {
+        self.debugger.stepping
+    }
+    #[cfg(feature = "debug")]
+    fn set_debugger_active(&mut self, active: bool) {
+        self.debugger.attached = active;
+    }
+    #[cfg(feature = "debug")]
+    fn debugger_controls(&self) -> Option<crate::vm::vcpu::DebuggerControls> {
+        Some(self.debugger.controls())
+    }
+    #[cfg(feature = "debug")]
+    fn bind_debugger_controls(
+        &mut self,
+        controls: &crate::vm::vcpu::DebuggerControls,
+    ) -> Result<()> {
+        self.debugger.bind(controls)
+    }
+    #[cfg(feature = "debug")]
+    fn supports_debug_breakpoints(&self) -> bool {
+        true
+    }
+    #[cfg(feature = "debug")]
+    fn set_debug_breakpoint(&mut self, addr: u64) -> Result<()> {
+        self.debugger
+            .breakpoints
+            .insert(debugger::DebugState::address(addr)?);
+        Ok(())
+    }
+    #[cfg(feature = "debug")]
+    fn clear_debug_breakpoint(&mut self, addr: u64) -> Result<()> {
+        self.debugger
+            .breakpoints
+            .remove(&debugger::DebugState::address(addr)?);
+        Ok(())
+    }
+
+    fn can_inject_interrupt(&self) -> bool {
+        self.hvm_interrupt_window() | self.hardware_interrupt_window() != 0
+    }
+
+    fn inject_interrupt(&mut self, vector: u8) -> Result<bool> {
+        let mask = 1u32.checked_shl(u32::from(vector)).unwrap_or(0);
+        if self.hardware.is_some() {
+            return Ok(self.hardware_interrupt_window() & mask != 0
+                && self.post_hardware_interrupt(vector));
+        }
+        Ok(self.hvm_interrupt_window() & mask != 0 && self.post_hvm_interrupt(vector))
+    }
+
+    fn required_private_checkpoint_kind(&self) -> Option<u32> {
+        Some(crate::vm::snapshot::HEXAGON_CONTEXT)
+    }
+    fn capture_backend_context(&self) -> Result<Option<crate::vm::snapshot::BackendContext>> {
+        self.capture_private(false).map(Some)
+    }
+    fn capture_backend_context_in_scope(
+        &self,
+        scope: &crate::vm::memory::checkpoint::CheckpointPublication<'_>,
+    ) -> Result<Option<crate::vm::snapshot::BackendContext>> {
+        self.capture_with_reservation(scope.capture_reservation(&self.monitor)?)
+            .map(Some)
+    }
+    fn capture_backend_context_for_remap(
+        &self,
+    ) -> Result<Option<crate::vm::snapshot::BackendContext>> {
+        self.capture_private(true).map(Some)
+    }
+    fn capture_backend_context_for_mapping(
+        &self,
+        memory: &GuestMemoryMmap,
+    ) -> Result<Option<crate::vm::snapshot::BackendContext>> {
+        let right = self
+            .monitor
+            .get()
+            .filter(|&r| self.monitor.same_backing(memory, r));
+        self.capture_with_reservation(right).map(Some)
+    }
+
+    fn mapping_reservation(&self) -> Option<crate::vm::memory::MappingReservation> {
+        Some(self.monitor.mapping_witness())
+    }
+
+    fn reconcile_mapping_reservation(
+        &mut self,
+        source: &crate::vm::memory::MappingReservation,
+    ) -> Result<()> {
+        // A store between capture and reconstruction invalidates the source.
+        // Rechecking under the allocation locks prevents resurrecting its LL.
+        self.monitor.retain_from(source);
+        Ok(())
+    }
+
+    fn validate_checkpoint_context(
+        &self,
+        state: &CpuState,
+        emulator: &crate::vm::snapshot::EmulatorState,
+        context: Option<&crate::vm::snapshot::BackendContext>,
+    ) -> Result<()> {
+        self.validate_checkpoint_state(state, emulator)?;
+        self.require_hvm_context(context.is_some())?;
+        if let Some(raw) = context {
+            self.prepare_private(state, emulator, raw)?;
+        }
+        Ok(())
+    }
+    fn prepare_checkpoint_replacement(
+        &self,
+        state: &CpuState,
+        emulator: &crate::vm::snapshot::EmulatorState,
+        context: Option<&crate::vm::snapshot::BackendContext>,
+        _resources: &crate::vm::snapshot::PreparedResources,
+    ) -> Result<Option<Box<dyn VCpu>>> {
+        self.validate_checkpoint_state(state, emulator)?;
+        self.require_hvm_context(context.is_some())?;
+        context
+            .map(|raw| {
+                self.prepare_private(state, emulator, raw)
+                    .map(|c| Box::new(c) as Box<dyn VCpu>)
+            })
+            .transpose()
+    }
+    fn prepare_checkpoint_publication<'scope, 'bindings>(
+        &mut self,
+        scope: &'scope crate::vm::memory::checkpoint::CheckpointPublication<'bindings>,
+    ) -> Result<crate::vm::memory::checkpoint::CpuPublication<'scope, 'bindings>> {
+        if let Some(core) = &self.core {
+            let shared = scope.hexagon_core.get_or_init(|| core.clone());
+            if !shared.matches(self.hardware().expect("Monitor thread"))? {
+                return Err(Error::InvalidConfig(
+                    "inconsistent Hexagon shared core records".into(),
+                ));
+            }
+            self.core = Some(shared.clone());
+        }
+        self.publication(scope)
+    }
+    fn restore_checkpoint_context(
+        &mut self,
+        state: &CpuState,
+        emulator: &crate::vm::snapshot::EmulatorState,
+        context: Option<&crate::vm::snapshot::BackendContext>,
+    ) -> Result<()> {
+        self.validate_checkpoint_state(state, emulator)?;
+        self.require_hvm_context(context.is_some())?;
+        match context {
+            Some(raw) => self.restore_private(state, emulator, raw),
+            None => {
+                self.set_state(state)?;
+                self.set_emulator_state(emulator)
+            }
+        }
+    }
+    fn run(&mut self) -> Result<VcpuExit> {
+        self.finish_publication()?;
+        if self.halted {
+            return Ok(VcpuExit::Hlt);
+        }
+        // A short time slice lets a polling coordinator yield to workers.
+        let batch = if self.core.is_some() {
+            64
+        } else {
+            RUN_BATCH_PACKETS
+        };
+        for _ in 0..batch {
+            #[cfg(all(
+                feature = "smir-jit",
+                any(target_arch = "x86_64", target_arch = "aarch64")
+            ))]
+            let step = self.step_hot();
+            #[cfg(not(all(
+                feature = "smir-jit",
+                any(target_arch = "x86_64", target_arch = "aarch64")
+            )))]
+            let step = self.step_counted();
+            if let Some(exit) = step? {
+                return Ok(exit);
+            }
+        }
+        // The end of a batch: yield as the other software vCPUs do. The VMM
+        // loop treats `Hlt` as an idle point and runs the vCPU again.
+        Ok(VcpuExit::Hlt)
+    }
+
+    fn step_insn(&mut self) -> Result<Option<VcpuExit>> {
+        self.finish_publication()?;
+        if self.halted {
+            return Ok(Some(VcpuExit::Hlt));
+        }
+        self.step_counted()
+    }
+
+    /// One step is one VLIW packet.
+    fn supports_stepping(&self) -> bool {
+        true
+    }
+
+    fn current_pc(&self) -> u64 {
+        u64::from(self.old_regs().pc())
+    }
+
+    fn set_current_pc(&mut self, pc: u64) -> Result<()> {
+        let pc = pc as u32;
+        if self.effects.initial.is_some() {
+            if self.old_regs().pc() != pc {
+                return Err(Error::InvalidConfig(
+                    "Hexagon PC changes require a packet boundary".into(),
+                ));
+            }
+            return Ok(());
+        }
+        self.set_pc(pc);
+        Ok(())
+    }
+
+    fn wake(&mut self) {
+        self.halted = false;
+        if self.hardware.is_some() && self.effects.initial.is_none() {
+            let _ = self.at_core_boundary(|cpu| {
+                cpu.hardware
+                    .as_deref_mut()
+                    .expect("hardware wake")
+                    .resume_thread();
+            });
+        }
+        if let Some(vm) = &mut self.hvm {
+            // An explicit monitor restart does not claim an interrupt.
+            vm.interrupts.waiting = false;
+        }
+    }
+
+    /// Packets committed.
+    fn instruction_count(&self) -> u64 {
+        self.packets
+    }
+
+    fn get_state(&self) -> Result<CpuState> {
+        let mut registers = self.old_regs().clone();
+        if let Some(core) = &self.core
+            && self.effects.initial.is_none()
+        {
+            let shared = core.try_lock()?;
+            shared.project_clocks(&mut registers.c);
+            let index = self.hardware().expect("Monitor thread").vector_index();
+            shared.select_vectors(index, &mut registers);
+        }
+        Ok(CpuState::hexagon(registers))
+    }
+
+    fn set_state(&mut self, state: &CpuState) -> Result<()> {
+        let state = match state {
+            CpuState::Hexagon(state) => state,
+            _ => {
+                return Err(Error::Emulator(
+                    "expected hexagon state for hexagon vCPU".to_string(),
+                ));
+            }
+        };
+        self.seed_hardware_state(&state.regs)?;
+        self.discard_packet();
+        self.monitor.clear();
+        self.fp_trap_enables = None;
+        self.clocks.reseed();
+        self.regs = state.regs.clone();
+        Ok(())
+    }
+
+    fn update_state(&mut self, state: &CpuState) -> Result<()> {
+        let CpuState::Hexagon(state) = state else {
+            return Err(Error::Emulator(
+                "expected hexagon state for hexagon vCPU".into(),
+            ));
+        };
+        if self.effects.initial.is_some() {
+            let encode = |value: &HexagonRegisters| {
+                crate::codec::serialize(value)
+                    .map_err(|e| Error::InvalidConfig(format!("Hexagon register overlay: {e}")))
+            };
+            if encode(self.old_regs())? != encode(&state.regs)? {
+                return Err(Error::InvalidConfig(
+                    "Hexagon register changes require a packet boundary".into(),
+                ));
+            }
+            return Ok(());
+        }
+        self.seed_hardware_state(&state.regs)?;
+        if self.regs.c[14..16] != state.regs.c[14..16] {
+            self.clocks.reseed();
+        }
+        // Public register edits retain counters and a still-live reservation.
+        // An external edit to the enable mask takes effect immediately.
+        // Leave an outstanding guest write alone on unrelated overlays.
+        if programmed_enables(self.regs.usr()) != programmed_enables(state.regs.usr()) {
+            self.fp_trap_enables = None;
+        }
+        self.regs = state.regs.clone();
+        Ok(())
+    }
+
+    fn complete_io_in(&mut self, data: &[u8]) {
+        if let Some(pending) = self.pending_mmio.as_ref() {
+            let val = match pending.size {
+                1 if data.len() >= 1 => {
+                    let raw = data[0] as u32;
+                    if pending.signed {
+                        (raw as i8 as i32) as u32
+                    } else {
+                        raw
+                    }
+                }
+                2 if data.len() >= 2 => {
+                    let raw = match self.endian {
+                        Endianness::Little => u16::from_le_bytes([data[0], data[1]]) as u32,
+                        Endianness::Big => u16::from_be_bytes([data[0], data[1]]) as u32,
+                    };
+                    if pending.signed {
+                        (raw as i16 as i32) as u32
+                    } else {
+                        raw
+                    }
+                }
+                4 if data.len() >= 4 => match self.endian {
+                    Endianness::Little => u32::from_le_bytes([data[0], data[1], data[2], data[3]]),
+                    Endianness::Big => u32::from_be_bytes([data[0], data[1], data[2], data[3]]),
+                },
+                _ => return,
+            };
+
+            let pending = self.pending_mmio.take().unwrap();
+            if let Some(packet) = self.pending_packet.as_mut() {
+                packet.new_r[pending.dst as usize] = Some(val);
+            } else {
+                self.regs.r[pending.dst as usize] = val;
+            }
+        }
+    }
+
+    fn id(&self) -> u32 {
+        self.id
+    }
+}
+
+#[cfg(test)]
+#[path = "cpu_vcpu_tests.rs"]
+mod tests;

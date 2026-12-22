@@ -1,0 +1,3 @@
+threshold = (price1*stock1 + price2*requested2 + price4*requested4 - (u64((4 + price1*stock1)) // 8) - (u64((4 + price4*requested4)) // 8))
+if credit < threshold: due = (995 - credit + price1*stock1 + price2*requested2 + price4*requested4 - (u64((4 + price1*stock1)) // 8) - (u64((4 + price4*requested4)) // 8) + 175*(u64((-1001 + grams1*stock1 + grams2*requested2 + grams4*requested4)) // 1000))
+else: due = (995 + 175*(u64((-1001 + grams1*stock1 + grams2*requested2 + grams4*requested4)) // 1000))

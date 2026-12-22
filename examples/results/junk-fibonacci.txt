@@ -1,0 +1,6 @@
+$ python junk.py $T/10.trace rbx
+executed 253841
+value            4180   1.65%
++ addresses     94832  37.36%
++ control      135240  53.28%
+junk           118601  46.72%

@@ -1,0 +1,22 @@
+$ python snippets.py
+proved  nand(a, a) is not
+proved  ~(~a + b) is a - b
+proved  nor(nor(a, b), a & b) is xor
+proved  the next bytecode address is a signed test, i < n
+        in 3 ms
+refuted and not i == n: [n = 2375383033, i = 1919584262]
+proved  the merged flags are those of cmp i,n, all six of them
+proved  a flipped top bit cancels in the constant
+refuted for bits 0 to 30: no constant makes up for the flip
+proved  inverted words and a negated constant are the same addition
+proved  nine rounds of the recurrence are 34*x0 + 55*y0
+        34*x0 + 55*y0
+proved  ((x >> 3) * M) >> 68 is x // 1000 for all 64-bit x: error bound 19 * top < 2^68
+proved  the two paths are freight + net - min(credit, net)
+proved  the two expressions agree only at credit == net
+checked the signed and unsigned readings of >>, <, / and %
+refuted z3py's >> is arithmetic: [w = 9223372036854775808]
+        and the recording cannot tell while the top bit is clear
+fitted model, 48 random words: 0 wrong
+the same model, words next to a carry: 9 of 93 wrong
+z3 finds a counterexample at once: [w = 3103784961]

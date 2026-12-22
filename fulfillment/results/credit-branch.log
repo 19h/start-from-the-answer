@@ -1,0 +1,2 @@
+jmp rdi -> 0x67365a vs 0x67a219 at step 378302: 86007 retained
+step 378300 at 0x6b7d12: add rdi,rcx rdi=0x67365a | 1 linked execution(s)

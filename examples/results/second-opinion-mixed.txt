@@ -1,0 +1,5 @@
+$ python second_opinion.py $T/mixed.trace $L/checkout.raw 0x4022b0:8 0x400840=c3 0x4022c0:$L/orders/mixed.bin
+403518 of 403518 steps at the same address, final registers equal
+0 results of cpuid and rdtsc taken from the recording
+a register differs before 11744 steps, a flag before 29232
+needed for the result, an address or a jump: 0

@@ -1,0 +1,2 @@
+$ price checkout --stub 0x400800
+135 steps result=8165

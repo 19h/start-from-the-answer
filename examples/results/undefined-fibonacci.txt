@@ -1,0 +1,16 @@
+$ python undefined.py $T/10.trace $E/ultra 0x4006c0=c3
+253841 of 253841 steps
+a register differs because of
+     660  undefined result of bswap
+     219  undefined result of shrd
+     172  computed from a flag that already differed
+     118  undefined result of shld
+      19  loaded a saved flags word, only flag bits differ
+      11  undefined result of bsr
+      10  undefined result of bsf
+a flag differs because of
+   12293  left undefined
+    8868  differed before, not written
+     510  computed from an undefined result
+      70  computed from a flag that already differed
+      20  differed before, shift by a count of zero

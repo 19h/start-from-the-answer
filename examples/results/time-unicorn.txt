@@ -1,0 +1,5 @@
+$ time ./uc_trace $E/ultra 93 regs
+2125242 steps, rbx = 12200160415121876738 (OK (UC_ERR_OK))
+real	0m0.374s
+user	0m0.135s
+sys	0m0.003s

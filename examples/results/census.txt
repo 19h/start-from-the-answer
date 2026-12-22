@@ -1,0 +1,7 @@
+$ python census.py $T/{10,0,1,2,5,11,20}.trace
+instructions executed            253,841
+distinct instruction addresses    20,769
+computed transfers                 4,462, one per 57 instructions
+their distinct destinations          398
+conditional jumps                  2,066, from 7 sites
+in all 7 runs: 7 conditional jump sites, executed 10,606 times, none seen going both ways

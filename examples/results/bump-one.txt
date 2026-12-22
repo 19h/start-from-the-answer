@@ -1,0 +1,2 @@
+$ fib 10 --bump 211493:rcx
+253841 steps result=56

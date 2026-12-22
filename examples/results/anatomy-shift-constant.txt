@@ -1,0 +1,130 @@
+$ python anatomy.py $T/mixed.trace 0x4022b0:8 98104 98233
+  98104 V 6d247c  movzx ecx,byte ptr [rbp]           rcx=cd
+  98105 . 6d2481  movsx eax,di                       rax=950
+  98106 . 6d2484  rol al,cl                          rax=90a
+  98107 A 6d2486  add rbp,1                          rbp=6a814d
+  98108 . 6d248d  stc                                
+  98109 . 6d248e  sal ax,0E4h                        rax=90a0
+  98110 . 6d2492  xor al,66h                         rax=90c6
+  98111 V 6d2494  xor cl,r8b                         rcx=d7
+  98112 . 6d2497  btc ax,r9w                         rax=94c6
+  98113 V 6d249c  rol cl,5                           rcx=fa
+  98114 . 6d249f  mov ax,si                          rax=0
+  98115 . 6d24a2  setge al                           
+  98116 . 6d24a5  cwde                               
+  98117 V 6d24a6  inc cl                             rcx=fb
+  98118 V 6d24a8  rol cl,7                           rcx=fd
+  98119 . 6d24ab  movsx ax,bpl                       rax=4d
+  98120 . 6d24b0  movzx rax,r12w                     rax=0
+  98121 . 6d24b4  movsxd rax,esp                     rax=effde0
+  98122 V 6d24b7  not cl                             rcx=2
+  98123 V 6d24b9  inc cl                             rcx=3
+  98124 . 6d24bb  sal ax,cl                          rax=efef00
+  98125 . 6d24be  bsf ax,r11w                        rax=ef0002
+  98126 . 6d24c3  or al,r14b                         
+  98127 V 6d24c6  xor r8b,cl                         r8=2e5d19
+  98128 V 6d24c9  sub rsi,2                          rsi=effffe
+  98129 . 6d24d0  rol al,cl                          rax=ef0010
+  98130 . 6d24d2  xor al,r9b                         rax=ef00aa
+  98131 . 6d24d5  bswap rax                          rax=aa00ef0000000000
+  98132 V 6d24d8  mov [rsi],cx                       
+  98133 . 6d24db  adc ax,98E4h                       rax=aa00ef00000098e4
+  98134 . 6d24df  bt eax,r9d                         
+  98135 V 6d24e3  mov eax,[rbp]                      rax=43f82404
+  98136 A 6d24e7  add rbp,4                          rbp=6a8151
+  98137 V 6d24ee  xor eax,r8d                        rax=43d6791d
+  98138 . 6d24f1  cmp r8b,bl                         
+  98139 . 6d24f4  clc                                
+  98140 V 6d24f5  not eax                            rax=bc2986e2
+  98141 . 6d24f7  cmp dil,r13b                       
+  98142 V 6d24fa  xor eax,0FDA786E6h                 rax=418e0004
+  98143 . 6d24ff  stc                                
+  98144 V 6d2500  rol eax,0Ch                        rax=e0004418
+  98145 . 6d2503  cmp r15w,0DE00h                    
+  98146 C 6d2509  jmp near ptr 00000000006D9FCDh     
+  98147 V 6d9fcd  xor eax,1FFD767Eh                  rax=fffd3266
+  98148 V 6d9fd2  dec eax                            rax=fffd3265
+  98149 . 6d9fd4  cmc                                
+  98150 V 6d9fd5  not eax                            rax=2cd9a
+  98151 C 6d9fd7  jmp near ptr 000000000067773Fh     
+  98152 V 67773f  push r8                            rsp=effdd8
+  98153 V 677741  xor [rsp],eax                      
+  98154 . 677744  xor r8w,r13w                       
+  98155 . 677748  bts r8w,r8w                        r8=2e5f19
+  98156 . 67774d  rcl r8b,7Eh                        r8=2e5fc8
+  98157 V 677751  pop r8                             rsp=effde0 r8=2c9083
+  98158 C 677753  movsxd rax,eax                     
+  98159 C 677756  add r11,rax                        r11=6ff216
+  98160 C 677759  jmp near ptr 00000000006A23CEh     
+  98161 C 6a23ce  lea r10,[rsp+140h]                 r10=efff20
+  98162 C 6a23d6  cmp rsi,r10                        
+  98163 C 6a23d9  ja near ptr 00000000006A12A4h      
+  98164 C 6a12a4  jmp r11                            
+  98165 V 6ff216  movzx ebx,byte ptr [rbp]           rbx=d9
+  98166 . 6ff21b  movzx r10d,r14w                    r10=0
+  98167 C 6ff21f  jmp near ptr 000000000060D464h     
+  98168 A 60d464  add rbp,1                          rbp=6a8152
+  98169 C 60d46b  jmp near ptr 00000000006AC6AAh     
+  98170 V 6ac6aa  xor bl,r8b                         rbx=5a
+  98171 V 6ac6ad  xor bl,19h                         rbx=43
+  98172 V 6ac6b0  add bl,32h                         rbx=75
+  98173 V 6ac6b3  rol bl,5                           rbx=ae
+  98174 . 6ac6b6  setb dil                           rdi=400900
+  98175 . 6ac6ba  sub rdi,r12                        
+  98176 . 6ac6bd  and r10w,r8w                       
+  98177 V 6ac6c1  add bl,0F9h                        rbx=a7
+  98178 V 6ac6c4  not bl                             rbx=58
+  98179 . 6ac6c6  sar r10b,61h                       
+  98180 V 6ac6ca  neg bl                             rbx=a8
+  98181 . 6ac6cc  sub r10b,0A4h                      r10=5c
+  98182 V 6ac6d0  xor r8b,bl                         r8=2c902b
+  98183 V 6ac6d3  mov r10,[rsp+rbx]                  r10=bba
+  98184 . 6ac6d7  bts rdi,r14                        rdi=400901
+  98185 . 6ac6db  btr rdi,r9                         
+  98186 . 6ac6df  movsxd rdi,ebp                     rdi=6a8152
+  98187 V 6ac6e2  sub rsi,8                          rsi=effff6
+  98188 . 6ac6e9  add rdi,rax                        rdi=6d4eec
+  98189 . 6ac6ec  inc edi                            rdi=6d4eed
+  98190 V 6ac6ee  mov [rsi],r10                      
+  98191 V 6ac6f1  mov edi,[rbp]                      rdi=aeaeeaf4
+  98192 . 6ac6f5  test r9b,0A7h                      
+  98193 . 6ac6f9  cmc                                
+  98194 C 6ac6fa  jmp near ptr 00000000006EC997h     
+  98195 A 6ec997  add rbp,4                          rbp=6a8156
+  98196 . 6ec99e  clc                                
+  98197 C 6ec99f  jmp near ptr 00000000006320C6h     
+  98198 V 6320c6  xor edi,r8d                        rdi=ae827adf
+  98199 C 6320c9  jmp near ptr 00000000006AE5F5h     
+  98200 V 6ae5f5  dec edi                            rdi=ae827ade
+  98201 V 6ae5f7  xor edi,7FDFC1EAh                  rdi=d15dbb34
+  98202 V 6ae5fd  add edi,0BED56CCDh                 rdi=90332801
+  98203 . 6ae603  stc                                
+  98204 . 6ae604  cmp r8w,sp                         
+  98205 V 6ae608  bswap edi                          rdi=1283390
+  98206 . 6ae60a  clc                                
+  98207 V 6ae60b  add edi,0FECB6B0Fh                 rdi=fff39e9f
+  98208 V 6ae611  push r8                            rsp=effdd8
+  98209 . 6ae613  xchg r8w,r8w                       
+  98210 V 6ae617  xor [rsp],edi                      
+  98211 . 6ae61a  movsx r8,r11w                      r8=fffffffffffff216
+  98212 . 6ae61e  movzx r8w,r9b                      r8=ffffffffffff00ba
+  98213 V 6ae623  pop r8                             rsp=effde0 r8=ffdf0eb4
+  98214 C 6ae625  movsxd rdi,edi                     rdi=fffffffffff39e9f
+  98215 . 6ae628  cmp r8b,0A9h                       
+  98216 C 6ae62c  add r11,rdi                        r11=6390b5
+  98217 C 6ae62f  jmp near ptr 000000000068C9FEh     
+  98218 C 68c9fe  jmp near ptr 00000000006A23CEh     
+  98219 C 6a23ce  lea r10,[rsp+140h]                 r10=efff20
+  98220 C 6a23d6  cmp rsi,r10                        
+  98221 C 6a23d9  ja near ptr 00000000006A12A4h      
+  98222 C 6a12a4  jmp r11                            
+  98223 V 6390b5  mov r9,[rsi]                       
+  98224 V 6390b8  mov cl,[rsi+8]                     
+  98225 . 6390bb  cmp r12b,0E4h                      
+  98226 . 6390bf  bts ax,bp                          rax=2cdda
+  98227 . 6390c3  cdqe                               
+  98228 V 6390c5  sub rsi,6                          rsi=effff0
+  98229 . 6390cc  and al,r9b                         rax=2cd9a
+  98230 . 6390cf  movzx ax,dl                        rax=20098
+  98231 . 6390d3  movsx ax,r15b                      rax=20000
+  98232 V 6390d8  shr r9,cl                          r9=177

@@ -1,0 +1,21 @@
+step	pc	operation	value	expression
+106538	6a456d	imul rdx	5000	price1*requested1
+106981	64e907	add rdi,rdx	5000	price1*requested1
+141191	74939c	add r8,rdx	5008	8 + price1*requested1
+142077	6e7320	shr rbx,cl	313	Concat(0, Extract(63, 4, 8 + price1*requested1))
+143088	6dc328	add r8,rdx	313	Concat(0, Extract(63, 4, 8 + price1*requested1))
+158687	613a1e	not r8	18446744073709546615	18446744073709551615 + 18446744073709551615*price1*requested1
+158689	613a26	not rax	18446744073709546615	18446744073709551615 + 18446744073709551615*price1*requested1
+158691	613a2b	or r8,rax	18446744073709546615	18446744073709551615 + 18446744073709551615*price1*requested1
+159209	6a08f0	add rdx,rcx	18446744073709546928	18446744073709551615 + 18446744073709551615*price1*requested1 + Concat(0, Extract(63, 4, 8 + price1*requested1))
+159373	66f11f	not r8	4687	price1*requested1 + 18446744073709551615* Concat(0, Extract(63, 4, 8 + price1*requested1))
+159375	66f127	not rax	4687	price1*requested1 + 18446744073709551615* Concat(0, Extract(63, 4, 8 + price1*requested1))
+159376	66f12a	or r8,rax	4687	price1*requested1 + 18446744073709551615* Concat(0, Extract(63, 4, 8 + price1*requested1))
+228633	72bf8a	add rcx,rdi	5282	595 + price1*requested1 + 18446744073709551615* Concat(0, Extract(63, 4, 8 + price1*requested1))
+229339	690802	not rdi	18446744073709546333	18446744073709551020 + 18446744073709551615*price1*requested1 + Concat(0, Extract(63, 4, 8 + price1*requested1))
+229341	690807	not rax	18446744073709546333	18446744073709551020 + 18446744073709551615*price1*requested1 + Concat(0, Extract(63, 4, 8 + price1*requested1))
+229342	69080a	and rdi,rax	18446744073709546333	18446744073709551020 + 18446744073709551615*price1*requested1 + Concat(0, Extract(63, 4, 8 + price1*requested1))
+229438	6ee563	add rcx,rdi	18446744073709546333	18446744073709551020 + credit + 18446744073709551615*price1*requested1 + Concat(0, Extract(63, 4, 8 + price1*requested1))
+229608	64ce4e	not rdx	5282	595 + 18446744073709551615*credit + price1*requested1 + 18446744073709551615* Concat(0, Extract(63, 4, 8 + price1*requested1))
+229609	64ce51	not rbx	5282	595 + 18446744073709551615*credit + price1*requested1 + 18446744073709551615* Concat(0, Extract(63, 4, 8 + price1*requested1))
+229613	64ce5e	or rdx,rbx	5282	595 + 18446744073709551615*credit + price1*requested1 + 18446744073709551615* Concat(0, Extract(63, 4, 8 + price1*requested1))

@@ -1,0 +1,2 @@
+$ python cutpoints.py cuts 80 bug
+80 rounds: 352 of 459 intermediate values proven, 356 queries, digest NOT proven equal, 1.51 s
