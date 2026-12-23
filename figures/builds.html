@@ -1,0 +1,50 @@
+<div class="panel">
+<div class="names" aria-hidden="true"><span class="first">raw build</span> <span style="left:21.202%">line 1</span> <span style="left:37.014%">line 2</span> <span style="left:64.976%">line 4</span> <span style="left:72.783%">net</span> <span style="left:84.477%">freight</span> <span style="left:96.989%">credit</span></div>
+<div class="plot pairs" role="img" aria-label="Two runs as two lines, and forty lines between them. No two of those cross." style="--x:17.778%;--y:26.802%" data-now="0" data-readings="
+1778 2680| 71737  6a26a9  imul rdx\n110376  6a456d  imul rdx                  ; 2998 = price1 * stock1
+1841 2691| 74300  6e8776  add rdi,rbx\n110819  64e907  add rdi,rdx               ; 2998 = price1 * stock1, subtotal
+1850 2712| 74653  6eb98a  imul rdx\n111689  72996f  imul rdx                  ; 1700 = grams1 * stock1
+1932 2740| 77965  70e88f  add rdi,rbx\n112838  707d52  add rdi,rdx               ; 1700 = grams1 * stock1, weight
+2361 3242| 95265  65b3dd  add r9,rcx\n133512  6157ad  add rdx,r11               ; 3002 = 2998 + 4
+2434 3288| 98232  6390d8  shr r9,cl\n135426  7487a4  shr rdx,cl                ; 375 = 3002 &gt;&gt; 3
+2463 3301| 99367  6c8497  add rdi,rbx\n135941  69e0ba  add rdx,r11               ; 375 = 0 + 375, savings
+3624 4334|146246  6a26a9  imul rdx\n178495  6a456d  imul rdx                  ; 4350 = price2 * requested2
+3688 4345|148809  6e8776  add rdi,rbx\n178938  64e907  add rdi,rdx               ; 7348 = 2998 + 4350, subtotal
+3697 4366|149162  6eb98a  imul rdx\n179808  72996f  imul rdx                  ; 1680 = grams2 * requested2
+3779 4394|152474  70e88f  add rdi,rbx\n180957  707d52  add rdi,rdx               ; 3380 = 1700 + 1680, weight
+6155 6570|248376  6a26a9  imul rdx\n270557  6a456d  imul rdx                  ; 1197 = price4 * requested4
+6219 6580|250939  6e8776  add rdi,rbx\n271000  64e907  add rdi,rdx               ; 8545 = 7348 + 1197, subtotal
+6228 6602|251292  6eb98a  imul rdx\n271870  72996f  imul rdx                  ; 450 = grams4 * requested4
+6310 6629|254604  70e88f  add rdi,rbx\n273019  707d52  add rdi,rdx               ; 3830 = 3380 + 450, weight
+6738 7131|271904  65b3dd  add r9,rcx\n293693  6157ad  add rdx,r11               ; 1201 = 1197 + 4
+6812 7178|274871  6390d8  shr r9,cl\n295607  7487a4  shr rdx,cl                ; 150 = 1201 &gt;&gt; 3
+6840 7190|276006  6c8497  add rdi,rbx\n296122  69e0ba  add rdx,r11               ; 525 = 375 + 150, savings
+7275 7632|293550  6df241  not rsi\n314311  613a1e  not r8                    ; ~8545
+7275 7632|293551  6df244  not rax\n314313  613a26  not rax                   ; ~8545
+7275 7632|293554  6df24e  or rsi,rax\n314315  613a2b  or r8,rax                 ; ~8545
+7277 7645|293649  67139d  add r8,rbp\n314833  6a08f0  add rdx,rcx               ; ~8545 + 525
+7282 7649|293830  6ba554  not rsi\n314997  66f11f  not r8                    ; 8020 = 8545 - 525
+7282 7649|293833  6ba55c  not r10\n314999  66f127  not rax                   ; 8020 = 8545 - 525
+7282 7649|293835  6ba562  and rsi,r10\n315000  66f12a  or r8,rax                 ; 8020 = 8545 - 525, net price
+8123 8527|327763  705260  add rsi,rcx\n351175  70d3ac  add rbx,rdx               ; 2829 = 3830 - 1001
+8240 8565|332479  6f0a12  shr r11,cl\n352718  66ecec  shr rbx,cl                ; 353 = 2829 &gt;&gt; 3
+8329 8577|336077  6653e3  mul rdx\n353228  6376f2  mul rdx                   ; 45 = 353 * 0x20c49ba5e353f7cf &gt;&gt; 64
+8378 8585|338080  6f6312  shr r11,cl\n353537  6e9491  shr rbx,cl                ; 2 = 45 &gt;&gt; 4, kilograms to pay for
+8388 8629|338470  6d9c63  imul rdx\n355370  67279d  imul rdx                  ; 350 = 2 * 175
+8402 8638|339035  611ac2  add rsi,rcx\n355752  73694e  add rbx,rdx               ; 350 = 350 + 0
+8773 8918|354000  70f47b  add rsi,rcx\n367250  65245b  add rcx,rdx               ; 1345 = 350 + 995, freight, express
+9664 9704|389961  604478  add r8,rdx\n399633  72bf8a  add rcx,rdi               ; 9365 = 8020 + 1345
+9727 9721|392499  6ae8dd  not r8\n400339  690802  not rdi                   ; ~9365
+9727 9721|392503  6ae8ec  not rsi\n400341  690807  not rax                   ; ~9365
+9727 9721|392504  6ae8ef  or r8,rsi\n400342  69080a  and rdi,rax               ; ~9365
+9729 9723|392599  6de4b7  add r8,rdx\n400438  6ee563  add rcx,rdi               ; ~9365 + 1200
+9734 9728|392768  6ba4ac  not r8\n400608  64ce4e  not rdx                   ; 8165 = 9365 - 1200
+9734 9728|392770  6ba4b2  not rsi\n400609  64ce51  not rbx                   ; 8165 = 9365 - 1200
+9734 9728|392774  6ba4be  or r8,rsi\n400613  64ce5e  or rdx,rbx                ; 8165 = 9365 - 1200, the amount due">
+<svg viewBox="0 0 10000 100" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true"><g class="marks"><path class="now" d="M1778 0L2680 100"/><path d="M1841 0L2691 100"/><path d="M1850 0L2712 100"/><path d="M1932 0L2740 100"/><path d="M2361 0L3242 100"/><path d="M2434 0L3288 100"/><path d="M2463 0L3301 100"/><path d="M3624 0L4334 100"/><path d="M3688 0L4345 100"/><path d="M3697 0L4366 100"/><path d="M3779 0L4394 100"/><path d="M6155 0L6570 100"/><path d="M6219 0L6580 100"/><path d="M6228 0L6602 100"/><path d="M6310 0L6629 100"/><path d="M6738 0L7131 100"/><path d="M6812 0L7178 100"/><path d="M6840 0L7190 100"/><path d="M7275 0L7632 100"/><path d="M7275 0L7632 100"/><path d="M7275 0L7632 100"/><path d="M7277 0L7645 100"/><path d="M7282 0L7649 100"/><path d="M7282 0L7649 100"/><path d="M7282 0L7649 100"/><path d="M8123 0L8527 100"/><path d="M8240 0L8565 100"/><path d="M8329 0L8577 100"/><path d="M8378 0L8585 100"/><path d="M8388 0L8629 100"/><path d="M8402 0L8638 100"/><path d="M8773 0L8918 100"/><path d="M9664 0L9704 100"/><path d="M9727 0L9721 100"/><path d="M9727 0L9721 100"/><path d="M9727 0L9721 100"/><path d="M9729 0L9723 100"/><path d="M9734 0L9728 100"/><path d="M9734 0L9728 100"/><path d="M9734 0L9728 100"/></g></svg>
+</div>
+<div class="ends"><span class="first">packed build</span></div>
+<div class="reading" data-longest="339035  611ac2  add rsi,rcx
+355752  73694e  add rbx,rdx               ; 350 = 350 + 0xxxxxxxxxxxxxxxxxxxxxx"><code class="language-asm"> 71737  6a26a9  imul rdx
+110376  6a456d  imul rdx                  ; 2998 = price1 * stock1</code></div>
+</div>

@@ -1,0 +1,874 @@
+<div class="panel">
+<div class="spans" aria-hidden="true"><span style="left:calc(8.913% + 1px);width:calc(7.974% - 2px)">1</span> <span style="left:calc(16.887% + 1px);width:calc(8.882% - 2px)">2</span> <span style="left:calc(25.769% + 1px);width:calc(8.882% - 2px)">3</span> <span style="left:calc(34.651% + 1px);width:calc(8.882% - 2px)">4</span> <span style="left:calc(43.534% + 1px);width:calc(8.882% - 2px)">5</span> <span style="left:calc(52.416% + 1px);width:calc(8.882% - 2px)">6</span> <span style="left:calc(61.298% + 1px);width:calc(8.882% - 2px)">7</span> <span style="left:calc(70.181% + 1px);width:calc(8.882% - 2px)">8</span> <span style="left:calc(79.063% + 1px);width:calc(8.882% - 2px)">9</span> <span style="left:calc(87.945% + 1px);width:calc(8.882% - 2px)">10</span></div>
+<div class="plot" role="img" aria-label="A map of the run, with time to the right and addresses down" style="--x:83.317%;--y:55.471%" data-now="633" data-loop="8.9127 8.8823 96.8275" data-readings="
+7 1390|167     6246bf  jmp 6c96b5
+20 7898|501     6ca400  push rdi
+33 4475|835     673081  jmp 659f91
+46 2651|1169    6448ee  not r8d
+59 5339|1503    6890c0  stc
+72 124|1837    6042f5  add rbx,8
+86 3666|2171    65e6b9  sub eax,0FBFF015Ch
+99 5719|2505    692bc9  sal bp,0B3h
+112 3666|2839    65e6be  bswap eax
+125 491|3173    60d856  test r14d,ebx
+138 6465|3507    6a5bfa  cmp r9d,esp
+151 490|3841    60d7ff  not r9b
+164 1563|4175    628d54  mov r9d,[rbx]
+178 9798|4509    6faa83  bsf r9w,r8w
+191 5033|4843    681413  inc r9d
+204 3596|5177    65ca5d  cmovae cx,bx
+217 6859|5511    6afc74  mov [rsp+rcx],rsi
+230 3835|5845    662bd6  ror r9b,9
+243 2436|6179    63f180  mov r9w,r10w
+257 5119|6513    6836ec  bsf r11w,r14w
+270 1664|6847    62b684  sal r9w,cl
+283 4102|7181    669854  cmc
+296 4210|7515    66c463  movsx edx,cx
+309 1094|7849    61ce22  shl dil,cl
+322 9286|8183    6ed9de  xadd bx,bx
+336 927|8517    618a44  add r8,4
+349 4101|8851    669841  movsx rdx,di
+362 4442|9185    672342  ret
+375 5306|9519    68836b  ror bh,0D0h
+388 6986|9853    6b3028  pop rbx
+401 2492|10187   64081c  ror eax,17h
+414 4582|10521   675c2f  rcl bl,cl
+428 4561|10855   6753b8  add r8,4
+441 216|11189   60683b  clc
+454 2891|11523   64aac9  sub bpl,86h
+467 9138|11857   6e9d7e  cqo
+480 4101|12191   6697ed  mov edx,7BFF3D41h
+493 8082|12525   6ceefd  clc
+507 4261|12859   66d961  add r10,rdi
+520 3892|13193   6642d8  add r11,8
+533 1710|13527   62c961  not dil
+546 2554|13861   64216f  cmp sil,dil
+559 7275|14195   6ba602  xadd ah,ah
+572 2554|14529   642153  cmp si,si
+586 338|14863   609a18  mov [rsp+rdi],r9
+599 3892|15197   6642d5  mov r9,[r11]
+612 4101|15531   6697e9  btc dx,sp
+625 38|15865   601fb6  inc edx
+638 6508|16199   6a6d4a  add r8,4
+651 4752|16533   67a194  mov r9,[r11]
+664 338|16867   609a18  mov [rsp+rdi],r9
+678 9567|17201   6f4c31  ror al,2
+691 856|17535   616d59  add r11,8
+704 142|17869   604a1f  not edi
+717 4880|18203   67d57e  cmp ebx,37AF970Fh
+730 4209|18537   66c445  mov r9,[r11]
+743 7417|18871   6bdff8  jmp r10
+757 7797|19205   6c7af4  ja 672340
+770 5484|19539   68cbf5  jmp 6462ba
+783 371|19873   60a79a  not edx
+796 2552|20207   6420b3  rcl dh,61h
+809 4561|20541   6753bf  xor eax,ebx
+822 4210|20875   66c467  xor dil,bl
+836 5057|21209   681dc2  bts edx,ebp
+849 1852|21543   630326  mov rax,0FFFFFFFFDE6798B0h
+862 4105|21877   669995  cmp dil,dl
+875 1851|22211   630309  xor bpl,bl
+888 4104|22545   66997b  xor eax,ebx
+901 439|22879   60c329  cmc                       ; pass 1
+914 4753|23213   67a1ed  cdq                       ; pass 1
+928 215|23547   606818  btr dx,0E7h               ; pass 1
+941 8191|23881   6d1b9e  jmp 62e8cf                ; pass 1
+954 9641|24215   6f6ab5  add r8,4                  ; pass 1
+967 1642|24549   62ad91  lea rsi,[rsp+140h]        ; pass 1
+980 9641|24883   6f6a97  sub r11,8                 ; pass 1
+993 6537|25217   6a78f2  push rbx                  ; pass 1
+1007 4456|25551   6728aa  stc                       ; pass 1
+1020 5748|25885   69379d  setns cl                  ; pass 1
+1033 8026|26219   6cd81b  movzx eax,byte ptr [r11]  ; pass 1
+1046 4931|26553   67ea8f  rol ebx,14h               ; pass 1
+1059 7445|26887   6beb46  rol r8d,0Eh               ; pass 1
+1072 7707|27221   6c5617  xor sil,al                ; pass 1
+1086 4455|27555   67284d  movzx ecx,r8w             ; pass 1
+1099 7615|27889   6c308c  jmp 6129f3                ; pass 1
+1112 1682|28223   62be15  jmp 66ebd1                ; pass 1
+1125 8616|28557   6dc88d  test r10b,r14b            ; pass 1
+1138 767|28891   6148d1  cmp r8w,bx                ; pass 1
+1151 4454|29225   6727cd  cmc                       ; pass 1
+1164 47|29559   60238c  bsr di,r15w               ; pass 1
+1178 5447|29893   68bcc7  xor dil,r11b              ; pass 1
+1191 2320|30227   63c1fc  jmp 660657                ; pass 1
+1204 6935|30561   6b1b55  neg r11b                  ; pass 1
+1217 9022|30895   6e6e43  mov rcx,[r8]              ; pass 1
+1226 5547|31116   68e598  add rcx,r11               ; pass 1, the sum is 1
+1243 6285|31563   6a125f  rol edx,13h               ; pass 1
+1257 2369|31897   63d5f0  test r8b,44h              ; pass 1
+1270 989|32231   61a388  rol dil,0E4h              ; pass 1
+1283 3302|32565   655280  mov eax,[rbx]             ; pass 1
+1296 2043|32899   6350f2  add esi,0CEA3D897h        ; pass 1
+1309 3262|33233   65420d  movzx eax,bx              ; pass 1
+1322 9024|33567   6e6f16  mov ecx,[rbx]             ; pass 1
+1336 6943|33901   6b1ed2  jmp 6ef14d                ; pass 1
+1349 3600|34235   65cbe1  ror r11b,3                ; pass 1
+1362 2866|34569   64a0b3  cmc                       ; pass 1
+1375 8920|34903   6e448f  shl rsi,cl                ; pass 1
+1388 5074|35237   6824b4  jmp r10                   ; pass 1
+1401 9639|35571   6f6998  jmp 634524                ; pass 1
+1414 3859|35905   66355b  movzx ecx,byte ptr [rbx]  ; pass 1
+1428 9638|36239   6f6936  movzx ax,dil              ; pass 1
+1441 5215|36573   685e47  clc                       ; pass 1
+1454 3360|36907   6569cf  add ch,0BFh               ; pass 1
+1467 9939|37241   6fe40a  mov r8b,23h               ; pass 1
+1480 9254|37575   6eccdf  add rbp,4                 ; pass 1
+1493 324|37909   60947e  cmp r14b,42h              ; pass 1
+1507 7519|38243   6c0958  movzx eax,r9w             ; pass 1
+1520 4596|38577   67620a  btr cx,r10w               ; pass 1
+1533 5388|38911   68a4b7  test esi,0DDFF9608h       ; pass 1
+1546 8770|39245   6e07a0  mov al,37h                ; pass 1
+1559 5238|39579   686797  cmc                       ; pass 1
+1572 5727|39913   692ee3  movsxd rcx,ecx            ; pass 1
+1586 9357|40247   6ef6c2  add r10,r11               ; pass 1
+1599 1270|40581   62162a  xor ecx,0FE6FAD7Bh        ; pass 1
+1612 192|40915   605ea0  shr cx,9                  ; pass 1
+1625 9161|41249   6ea6f7  not rcx                   ; pass 1
+1638 876|41583   617549  cmc                       ; pass 1
+1651 9807|41917   6fae3b  rol eax,0Bh               ; pass 1
+1664 7037|42251   6b4524  ror r9b,0C9h              ; pass 1
+1678 9808|42585   6fae6e  stc                       ; pass 1
+1691 1083|42919   61c9c7  push r10                  ; pass 2
+1704 192|43253   605ea0  shr cx,9                  ; pass 2
+1717 1351|43587   623722  push r8                   ; pass 2
+1730 4774|43921   67aa47  movzx edi,byte ptr [rbp]  ; pass 2
+1743 3685|44255   65ee52  xor [rsp],eax             ; pass 2
+1757 8915|44589   6e426c  sub rsi,8                 ; pass 2
+1770 7931|44923   6cb187  jmp r10                   ; pass 2
+1783 2438|45257   63f21e  movzx rbx,dx              ; pass 2
+1796 4210|45591   66c48f  movsx dx,ah               ; pass 2
+1809 1094|45925   61ce5b  not dil                   ; pass 2
+1822 7954|46259   6cbaa9  mov edi,esp               ; pass 2
+1836 9681|46593   6f7aee  bt bx,57h                 ; pass 2
+1849 2891|46927   64aacd  adc rcx,7DBFD84Fh         ; pass 2
+1862 8228|47261   6d2a54  movsxd rbx,ebp            ; pass 2
+1875 2891|47595   64aaae  sal cx,cl                 ; pass 2
+1888 5029|47929   681273  jmp 6fca77                ; pass 2
+1901 9149|48263   6ea1dd  clc                       ; pass 2
+1914 7708|48597   6c566a  jmp 6a11e3                ; pass 2
+1928 2627|48931   643f19  ror ecx,cl                ; pass 2
+1941 2419|49265   63ea54  jmp 60eeb1                ; pass 2
+1954 2275|49599   63afb7  rol ch,13h                ; pass 2
+1967 4686|49933   6786b1  jmp r10                   ; pass 2
+1980 5087|50267   6829de  mov ebp,[rdi]             ; pass 2
+1993 6630|50601   6a9f3b  bts r8w,r10w              ; pass 2
+2007 4686|50935   6786b1  jmp r10                   ; pass 2
+2020 6933|51269   6b1a6a  xor dl,sil                ; pass 2
+2033 831|51603   6162d6  jmp 67e9e9                ; pass 2
+2046 40|51937   602061  rol r11b,2                ; pass 2
+2059 8146|52271   6d092d  clc                       ; pass 2
+2072 8779|52605   6e0b19  xor r11b,80h              ; pass 2
+2086 2762|52939   64764c  xor eax,edi               ; pass 2
+2099 2948|53273   64c212  bswap dx                  ; pass 2
+2114 5547|53663   68e598  add rcx,r11               ; pass 2, the sum is 2
+2125 9802|53941   6fac1e  push rdi                  ; pass 2
+2138 4392|54275   670eb7  clc                       ; pass 2
+2151 8333|54609   6d553c  test r13d,0F7CFEDE6h      ; pass 2
+2164 6668|54943   6aae58  mov r8d,[rsp+r9]          ; pass 2
+2178 3857|55277   66346e  xadd r9b,r9b              ; pass 2
+2191 8406|55611   6d7304  bt eax,0D1h               ; pass 2
+2204 3690|55945   65f0b1  mov esi,ecx               ; pass 2
+2217 565|56279   60f6b8  add rbx,4                 ; pass 2
+2230 2952|56613   64c3aa  stc                       ; pass 2
+2243 48|56947   6023a1  add r10,rax               ; pass 2
+2257 9935|57281   6fe263  movsxd rax,eax            ; pass 2
+2270 6935|57615   6b1b4b  test r15w,0CA2Dh          ; pass 2
+2283 7533|57949   6c0f03  clc                       ; pass 2
+2296 4736|58283   679af4  rcr r9w,53h               ; pass 2
+2309 8387|58617   6d6b6b  bsr ax,cx                 ; pass 2
+2322 750|58951   614215  cmovs di,bp               ; pass 2
+2336 9686|59285   6f7d08  stc                       ; pass 2
+2349 268|59619   607d6d  bsr r8d,esi               ; pass 2
+2362 4596|59953   6761c4  and cl,27h                ; pass 2
+2375 4046|60287   668192  clc                       ; pass 2
+2388 9516|60621   6f3774  movsx rcx,bp              ; pass 2
+2401 2772|60955   647a17  cmc                       ; pass 2
+2414 9008|61289   6e6892  jmp 689b45                ; pass 2
+2428 4650|61623   6777f0  jmp 682c54                ; pass 2
+2441 2640|61957   6444aa  not dl                    ; pass 2
+2454 5997|62291   699ce6  jmp 6aa511                ; pass 2
+2467 6798|62625   6ae358  movsx r8d,bx              ; pass 2
+2480 3106|62959   65025a  sar r11,cl                ; pass 2
+2493 4723|63293   67958f  cmc                       ; pass 2
+2507 1303|63627   622381  pushfq                    ; pass 2
+2520 5419|63961   68b143  not ecx                   ; pass 2
+2533 5388|64295   68a4a6  xor eax,r8d               ; pass 2
+2546 9893|64629   6fd138  sub rsi,8                 ; pass 2
+2559 2047|64963   6352ef  add r10,rax               ; pass 2
+2572 9893|65297   6fd165  add eax,3FDFB9DBh         ; pass 2
+2586 4367|65631   6704a7  add rbp,1                 ; pass 3
+2599 5419|65965   68b145  jmp 607b24                ; pass 3
+2612 4722|66299   679539  add rbp,1                 ; pass 3
+2625 2771|66633   6479be  add rbp,1                 ; pass 3
+2638 9958|66967   6febd2  rol eax,0Bh               ; pass 3
+2651 2771|67301   6479ff  mov rax,r14               ; pass 3
+2664 7432|67635   6be61a  jmp 682c54                ; pass 3
+2678 2553|67969   6420d8  xor edx,ebx               ; pass 3
+2691 4753|68303   67a1e0  not dil                   ; pass 3
+2704 215|68637   606806  sbb rdi,rax               ; pass 3
+2717 9194|68971   6eb43c  pop rbx                   ; pass 3
+2730 9641|69305   6f6aa9  mov eax,[r8]              ; pass 3
+2743 7976|69639   6cc3e5  movsxd rax,eax            ; pass 3
+2757 9641|69973   6f6a8d  mov rcx,[rsp+rbp]         ; pass 3
+2770 941|70307   61900b  jmp 6a78e8                ; pass 3
+2783 4456|70641   67289f  ror ecx,11h               ; pass 3
+2796 8710|70975   6def2f  add r10,rcx               ; pass 3
+2809 8026|71309   6cd80b  mov rdx,[rdi]             ; pass 3
+2822 4931|71643   67ea80  xchg r9w,r9w              ; pass 3
+2836 7445|71977   6beb3a  clc                       ; pass 3
+2849 7707|72311   6c560b  movsx ecx,r13w            ; pass 3
+2862 4455|72645   672843  rcr cl,cl                 ; pass 3
+2875 8027|72979   6cd88c  jmp 6c3085                ; pass 3
+2888 8853|73313   6e2967  add r8d,0DBDE8AB0h        ; pass 3
+2901 4129|73647   66a35e  neg r8d                   ; pass 3
+2914 767|73981   6148ca  clc                       ; pass 3
+2928 4453|74315   6727bf  mov r8d,[r11]             ; pass 3
+2941 3892|74649   6642eb  inc eax                   ; pass 3
+2954 5447|74983   68bcb7  test di,13F5h             ; pass 3
+2967 2320|75317   63c1f2  not eax                   ; pass 3
+2980 6935|75651   6b1b46  cmc                       ; pass 3
+2993 5074|75985   6824b4  jmp r10                   ; pass 3
+3002 5547|76210   68e598  add rcx,r11               ; pass 3, the sum is 3
+3020 6285|76653   6a1252  cmp spl,r9b               ; pass 3
+3033 2369|76987   63d5e3  or si,0A1FFh              ; pass 3
+3046 989|77321   61a37c  mov rdi,r10               ; pass 3
+3059 3302|77655   655270  pop qword ptr [rbp]       ; pass 3
+3072 3725|77989   65fea5  stc                       ; pass 3
+3086 3262|78323   6541fe  not r9                    ; pass 3
+3099 9024|78657   6e6f04  sub rbp,8                 ; pass 3
+3112 351|78991   609f54  jmp 6b1ecd                ; pass 3
+3125 2501|79325   640be6  cmc                       ; pass 3
+3138 1462|79659   62641e  dec ecx                   ; pass 3
+3151 8920|79993   6e447a  mov cl,[rbp+8]            ; pass 3
+3164 7699|80327   6c52b4  cmp cl,40h                ; pass 3
+3178 9639|80661   6f6986  mov eax,[rbx]             ; pass 3
+3191 7699|80995   6c52b7  cmp rbp,rdx               ; pass 3
+3204 9638|81329   6f6928  xor cl,dil                ; pass 3
+3217 7860|81663   6c949b  jmp 6bca7b                ; pass 3
+3230 3359|81997   6569c2  neg dil                   ; pass 3
+3243 9939|82331   6fe3f8  rcr r8w,cl                ; pass 3
+3257 9254|82665   6eccd0  rcl cl,34h                ; pass 3
+3270 6534|82999   6a77f5  test al,95h               ; pass 3
+3283 7519|83333   6c094c  not rax                   ; pass 3
+3296 4596|83667   6761fb  xor r8b,dil               ; pass 3
+3309 5388|84001   68a4aa  rol eax,0Bh               ; pass 3
+3322 8770|84335   6e0793  cdqe                      ; pass 3
+3336 5238|84669   686788  mov eax,[rbp]             ; pass 3
+3349 5727|85003   692ed7  xor [rsp],ecx             ; pass 3
+3362 9357|85337   6ef6bc  cmc                       ; pass 3
+3375 7931|85671   6cb187  jmp r10                   ; pass 3
+3388 192|86005   605e92  rcr ecx,0Fh               ; pass 3
+3401 9161|86339   6ea6e8  test r12,33FA9D85h        ; pass 3
+3414 3180|86673   65206b  jmp 617544                ; pass 3
+3428 9807|87007   6fae32  cmc                       ; pass 3
+3441 7037|87341   6b4518  test r13b,dl              ; pass 3
+3454 9807|87675   6fae5d  add r8,0FFFFFFFF9FFC1E31h ; pass 3
+3467 5727|88009   692ee3  movsxd rcx,ecx            ; pass 4
+3480 192|88343   605e92  rcr ecx,0Fh               ; pass 4
+3493 1351|88677   623714  ror ecx,9                 ; pass 4
+3507 4773|89011   67aa36  or cl,60h                 ; pass 4
+3520 7714|89345   6c5903  clc                       ; pass 4
+3533 8915|89679   6e425d  adc r9,r15                ; pass 4
+3546 5093|90013   682c5c  jmp 61bf81                ; pass 4
+3559 1521|90347   627c62  cmp ebx,0FFFC1352h        ; pass 4
+3572 4210|90681   66c480  sar rdx,0FBh              ; pass 4
+3586 1094|91015   61ce4c  not dil                   ; pass 4
+3599 9286|91349   6eda00  jmp 6f3ca3                ; pass 4
+3612 4273|91683   66de24  jmp 6c059f                ; pass 4
+3625 2891|92017   64aac1  xor bpl,bl                ; pass 4
+3638 8228|92351   6d2a4d  cmp esp,esi               ; pass 4
+3651 4442|92685   672340  push r10                  ; pass 4
+3664 5029|93019   681268  xor ecx,esi               ; pass 4
+3678 9149|93353   6ea1d2  pop rsi                   ; pass 4
+3691 7708|93687   6c5660  pop rsi                   ; pass 4
+3704 2627|94021   643f0d  movsx rcx,r10w            ; pass 4
+3717 2419|94355   63ea43  test cl,r14b              ; pass 4
+3730 2275|94689   63afae  clc                       ; pass 4
+3743 9304|95023   6ee139  cmp dx,r15w               ; pass 4
+3757 9304|95357   6ee13d  clc                       ; pass 4
+3770 6630|95691   6a9f2b  bsr r8d,r13d              ; pass 4
+3783 9304|96025   6ee139  cmp dx,r15w               ; pass 4
+3796 6932|96359   6b1a59  movzx edx,byte ptr [r11]  ; pass 4
+3809 830|96693   6162c8  cmp r15w,r13w             ; pass 4
+3822 39|97027   602057  ror r11b,6                ; pass 4
+3836 2762|97361   647651  jmp 6d0927                ; pass 4
+3849 8779|97695   6e0b09  add rbx,1                 ; pass 4
+3862 2762|98029   64763c  mov [rsp+r11],rax         ; pass 4
+3875 2948|98363   64c206  xor r8b,95h               ; pass 4
+3891 5547|98757   68e598  add rcx,r11               ; pass 4, the sum is 5
+3901 9802|99031   6fac13  stc                       ; pass 4
+3914 4392|99365   670eab  mov [rbp],r9w             ; pass 4
+3928 8333|99699   6d552b  sar dh,cl                 ; pass 4
+3941 6667|100033  6aae48  xor r9b,0F5h              ; pass 4
+3954 3856|100367  66345a  bts r9d,edx               ; pass 4
+3967 8406|100701  6d72f6  bsr rax,rcx               ; pass 4
+3980 7699|101035  6c52ba  jmp 670f95                ; pass 4
+3993 565|101369  60f6ad  cmc                       ; pass 4
+4007 3743|101703  660649  add rbx,4                 ; pass 4
+4020 47|102037  602397  pop rdi                   ; pass 4
+4033 9935|102371  6fe254  xor [rsp],eax             ; pass 4
+4046 6935|102705  6b1b41  rol r11b,2                ; pass 4
+4059 7533|103039  6c0efc  clc                       ; pass 4
+4072 4736|103373  679ae8  xadd rax,r9               ; pass 4
+4086 8387|103707  6d6b5a  mov r9,[rsp+rcx]          ; pass 4
+4099 4569|104041  6756c0  jmp 61420d                ; pass 4
+4112 7699|104375  6c52ba  jmp 670f95                ; pass 4
+4125 5001|104709  6806e4  clc                       ; pass 4
+4138 4596|105043  6761b2  cmp di,9F4Fh              ; pass 4
+4151 4046|105377  668185  movsx rcx,cx              ; pass 4
+4164 9516|105711  6f3763  or rax,rcx                ; pass 4
+4178 2771|106045  647a0a  add eax,eax               ; pass 4
+4191 3360|106379  6569e6  add ch,2Ah                ; pass 4
+4204 2717|106713  6463c7  movsxd rax,eax            ; pass 4
+4217 2640|107047  64449e  xor dl,r8b                ; pass 4
+4230 5997|107381  699cdb  pop r8                    ; pass 4
+4243 7968|107715  6cc0b1  jmp 6ae34f                ; pass 4
+4257 3106|108049  65024c  ror rdi,24h               ; pass 4
+4270 4723|108383  679581  add ch,ah                 ; pass 4
+4283 1988|108717  633aa6  or rax,rcx                ; pass 4
+4296 7399|109051  6bd890  add rbp,4                 ; pass 4
+4309 5388|109385  68a499  cmc                       ; pass 4
+4322 9893|109719  6fd129  bt ax,0F8h                ; pass 4
+4336 2047|110053  6352e5  cmc                       ; pass 4
+4349 9893|110387  6fd160  cmc                       ; pass 4
+4362 4367|110721  670494  add rsi,8                 ; pass 5
+4375 7399|111055  6bd897  stc                       ; pass 5
+4388 4722|111389  679529  bt ecx,r15d               ; pass 5
+4401 1058|111723  61bf84  jmp 6a725d                ; pass 5
+4414 1310|112057  622618  cmp cl,2Eh                ; pass 5
+4428 2771|112391  6479ee  movsx r9w,r9b             ; pass 5
+4441 9959|112725  6febff  pop r8                    ; pass 5
+4454 2552|113059  6420cd  clc                       ; pass 5
+4467 4753|113393  67a1d3  not dh                    ; pass 5
+4480 215|113727  6067f4  shl dx,0FEh               ; pass 5
+4493 9194|114061  6eb42c  xor [rsp],edx             ; pass 5
+4507 9641|114395  6f6a9e  sub rax,rax               ; pass 5
+4520 6537|114729  6a78f3  jmp 6cc3de                ; pass 5
+4533 9641|115063  6f6a7d  shr ax,0D0h               ; pass 5
+4546 6453|115397  6a56cb  cmp rsp,0FFFFFFFFBEFF237Eh; pass 5
+4559 4456|115731  672898  cmp dil,cl                ; pass 5
+4572 8710|116065  6def21  test r8d,5FF7D74Eh        ; pass 5
+4586 9116|116399  6e94ab  cmp bx,4153h              ; pass 5
+4599 4931|116733  67ea70  sbb r9b,r11b              ; pass 5
+4612 4454|117067  6727cf  jmp 6beb32                ; pass 5
+4625 7707|117401  6c5601  add al,0A9h               ; pass 5
+4638 4454|117735  67282f  sar ch,0Ch                ; pass 5
+4651 8027|118069  6cd87a  cmp r15w,8349h            ; pass 5
+4664 8853|118403  6e295a  test r15w,4432h           ; pass 5
+4678 4129|118737  66a350  mov r8d,[r11]             ; pass 5
+4691 767|119071  6148c0  xor r8d,esi               ; pass 5
+4704 4453|119405  6727ad  btc r8,rsi                ; pass 5
+4717 2320|119739  63c1f8  cmp sil,67h               ; pass 5
+4730 848|120073  6169e2  neg r11b                  ; pass 5
+4743 5102|120407  683036  xor eax,edi               ; pass 5
+4757 6935|120741  6b1b37  cmp r13w,2C2Bh            ; pass 5
+4770 7699|121075  6c52b4  cmp cl,40h                ; pass 5
+4779 5547|121304  68e598  add rcx,r11               ; pass 5, the sum is 8
+4796 6285|121743  6a1244  neg dl                    ; pass 5
+4809 2369|122077  63d5d3  adc esi,esp               ; pass 5
+4822 989|122411  61a36b  neg r11d                  ; pass 5
+4836 3302|122745  655267  mov [rbp+8],eax           ; pass 5
+4849 3725|123079  65fe99  mov esi,[rbx]             ; pass 5
+4862 3262|123413  6541f0  ror r9,cl                 ; pass 5
+4875 6780|123747  6adc49  jmp 615f38                ; pass 5
+4888 2252|124081  63a669  jmp 6e0860                ; pass 5
+4901 2501|124415  640bd9  cmp eax,edi               ; pass 5
+4914 1511|124749  62780b  xor ecx,edi               ; pass 5
+4928 1778|125083  62e4f5  add r10,rax               ; pass 5
+4941 7768|125417  6c6f23  add r10,rax               ; pass 5
+4954 9638|125751  6f6974  sub rbp,8                 ; pass 5
+4967 2107|126085  636b40  add r10,rax               ; pass 5
+4980 9637|126419  6f6915  movzx ecx,byte ptr [rbx]  ; pass 5
+4993 9947|126753  6fe72f  jmp 6c948f                ; pass 5
+5007 3359|127087  6569b3  neg dil                   ; pass 5
+5020 2586|127421  642e79  stc                       ; pass 5
+5033 9254|127755  6eccc3  btr cx,r8w                ; pass 5
+5046 6534|128089  6a77e8  mov edx,[rbp]             ; pass 5
+5059 7518|128423  6c093e  mov rbx,[rsi]             ; pass 5
+5072 4596|128757  6761ee  rol dil,4                 ; pass 5
+5086 5388|129091  68a49e  clc                       ; pass 5
+5099 8770|129425  6e0789  clc                       ; pass 5
+5112 5238|129759  686780  pushfq                    ; pass 5
+5125 876|130093  61754e  jmp 692ece                ; pass 5
+5138 9357|130427  6ef6ae  movsx r8d,r9w             ; pass 5
+5151 5093|130761  682c5c  jmp 61bf81                ; pass 5
+5164 192|131095  605e85  rol cx,23h                ; pass 5
+5178 9161|131429  6ea6d8  sete ch                   ; pass 5
+5191 2076|131763  635e64  jmp 65205f                ; pass 5
+5204 9807|132097  6fae1f  mov eax,[rbp]             ; pass 5
+5217 7037|132431  6b450b  movzx ax,r10b             ; pass 5
+5230 9807|132765  6fae51  add eax,3FDFB9DBh         ; pass 5
+5243 5727|133099  692ed7  xor [rsp],ecx             ; pass 6
+5257 192|133433  605e85  rol cx,23h                ; pass 6
+5270 1351|133767  62370e  inc ecx                   ; pass 6
+5283 6520|134101  6a725d  ja 6cb187                 ; pass 6
+5296 7714|134435  6c58f8  not eax                   ; pass 6
+5309 8914|134769  6e4250  add dl,64h                ; pass 6
+5322 3685|135103  65ee6e  add r10,rax               ; pass 6
+5336 3973|135437  666406  inc edx                   ; pass 6
+5349 4210|135771  66c472  sbb dl,spl                ; pass 6
+5362 1094|136105  61ce3e  xor dil,bl                ; pass 6
+5375 9286|136439  6ed9f6  pop rbx                   ; pass 6
+5388 3040|136773  64e768  inc edi                   ; pass 6
+5401 2891|137107  64aab1  add r8,1                  ; pass 6
+5414 3060|137441  64efb3  ror eax,1Fh               ; pass 6
+5428 1642|137775  62ad99  test dl,0D6h              ; pass 6
+5441 2771|138109  6479b3  clc                       ; pass 6
+5454 9149|138443  6ea1c8  push rsi                  ; pass 6
+5467 7708|138777  6c5652  xor [rsp],ecx             ; pass 6
+5480 2627|139111  643efd  rol ch,91h                ; pass 6
+5493 2419|139445  63ea3d  pop rsi                   ; pass 6
+5507 2275|139779  63afa2  add al,0A9h               ; pass 6
+5520 5778|140113  69439c  add r10,rbx               ; pass 6
+5533 7497|140447  6c00b3  add r10,r9                ; pass 6
+5546 6630|140781  6a9f1b  btr r8w,57h               ; pass 6
+5559 9417|141115  6f0f11  add r10,r8                ; pass 6
+5572 9304|141449  6ee13d  clc                       ; pass 6
+5586 830|141783  6162b9  cmp rcx,5B57445Bh         ; pass 6
+5599 8779|142117  6e0b17  test bl,dh                ; pass 6
+5612 2762|142451  647649  cmp bpl,r9b               ; pass 6
+5625 8779|142785  6e0af8  add rbp,8                 ; pass 6
+5638 4223|143119  66c9a6  not r11b                  ; pass 6
+5651 2948|143453  64c1f7  cwd                       ; pass 6
+5667 5547|143851  68e598  add rcx,r11               ; pass 6, the sum is 13
+5678 9802|144121  6fac06  stc                       ; pass 6
+5691 4392|144455  670e9a  cmovnp dx,di              ; pass 6
+5704 8333|144789  6d551a  xor r8b,64h               ; pass 6
+5717 6667|145123  6aae39  sub r9b,0D2h              ; pass 6
+5730 3856|145457  663448  bsf r9w,dx                ; pass 6
+5743 5074|145791  6824b4  jmp r10                   ; pass 6
+5757 5844|146125  695e9c  jmp 6c52ac                ; pass 6
+5770 565|146459  60f6a2  not r11b                  ; pass 6
+5783 6088|146793  69c222  cmp ebx,ecx               ; pass 6
+5796 47|147127  60238b  push rdi                  ; pass 6
+5809 9935|147461  6fe249  inc eax                   ; pass 6
+5822 6934|147795  6b1b2f  xor r11b,80h              ; pass 6
+5836 7532|148129  6c0ef0  test ah,bh                ; pass 6
+5849 4736|148463  679ad8  movzx ecx,byte ptr [rbx]  ; pass 6
+5862 8387|148797  6d6b4d  inc cl                    ; pass 6
+5875 215|149131  6067c2  jmp 6756b7                ; pass 6
+5888 1325|149465  622c77  jmp 6c52ac                ; pass 6
+5901 4723|149799  67959a  not ecx                   ; pass 6
+5914 4595|150133  6761a0  add rsi,8                 ; pass 6
+5928 4046|150467  668177  sbb cx,77F7h              ; pass 6
+5941 9515|150801  6f3756  mov rcx,[rsi+8]           ; pass 6
+5954 2771|151135  6479fa  cmp bp,0FA45h             ; pass 6
+5967 3360|151469  6569d5  or cx,0EFBh               ; pass 6
+5980 6004|151803  699fe4  rcr r8b,80h               ; pass 6
+5993 2640|152137  64448d  add rbp,1                 ; pass 6
+6007 5997|152471  699cd0  push r8                   ; pass 6
+6020 3260|152805  65415d  jmp 6cc0ac                ; pass 6
+6033 3106|153139  650240  not rdi                   ; pass 6
+6046 4723|153473  679573  rol dil,4                 ; pass 6
+6059 1988|153807  633a99  not rax                   ; pass 6
+6072 7399|154141  6bd881  add rcx,3F5ED38Bh         ; pass 6
+6086 5388|154475  68a48a  bsf ax,r15w               ; pass 6
+6099 9893|154809  6fd11c  ror r9w,cl                ; pass 6
+6112 2047|155143  6352da  add eax,3FDFB9DBh         ; pass 6
+6125 9893|155477  6fd158  cmc                       ; pass 6
+6138 3673|155811  65e992  jmp 68f2dd                ; pass 7
+6151 7399|156145  6bd888  setae cl                  ; pass 7
+6164 4722|156479  679518  rol edi,0D2h              ; pass 7
+6178 7184|156813  6b80cb  jmp 682c54                ; pass 7
+6191 1309|157147  62260e  test r13b,r8b             ; pass 7
+6204 2771|157481  6479e2  add dl,64h                ; pass 7
+6217 9958|157815  6febec  btc r8,7Bh                ; pass 7
+6230 2552|158149  6420be  xor bl,dil                ; pass 7
+6243 4753|158483  67a1c8  not dil                   ; pass 7
+6257 3585|158817  65c5d7  jmp 62df49                ; pass 7
+6270 1711|159151  62c9a5  bswap edx                 ; pass 7
+6283 9641|159485  6f6a91  lahf                      ; pass 7
+6296 6536|159819  6a78e8  inc eax                   ; pass 7
+6309 9641|160153  6f6a70  neg ch                    ; pass 7
+6322 6453|160487  6a56bd  inc eax                   ; pass 7
+6336 4455|160821  67288e  xor ecx,esi               ; pass 7
+6349 8710|161155  6def12  movzx rsi,cx              ; pass 7
+6362 9116|161489  6e94a1  xor [rsp],ecx             ; pass 7
+6375 8710|161823  6def2f  add r10,rcx               ; pass 7
+6388 4454|162157  6727c9  cmc                       ; pass 7
+6401 7707|162491  6c55f7  clc                       ; pass 7
+6414 4454|162825  67281d  add rdi,8                 ; pass 7
+6428 8027|163159  6cd86a  cmp sp,3A9Dh              ; pass 7
+6441 8853|163493  6e2953  cmc                       ; pass 7
+6454 4128|163827  66a33e  mov rbp,[rsp+rdx]         ; pass 7
+6467 766|164161  6148af  add r8b,sil               ; pass 7
+6480 4453|164495  67279e  xor sil,dl                ; pass 7
+6493 2320|164829  63c1f1  clc                       ; pass 7
+6507 848|165163  6169d6  stc                       ; pass 7
+6520 5102|165497  683029  test r15w,r11w            ; pass 7
+6533 6934|165831  6b1b2b  clc                       ; pass 7
+6546 1729|166165  62d13f  add r10,rcx               ; pass 7
+6555 5547|166398  68e598  add rcx,r11               ; pass 7, the sum is 21
+6572 6284|166833  6a1230  xor di,r9w                ; pass 7
+6586 2368|167167  63d5c3  shr si,cl                 ; pass 7
+6599 9744|167501  6f946a  neg r11d                  ; pass 7
+6612 5697|167835  6922a6  mov edx,[rbp+4]           ; pass 7
+6625 3724|168169  65fe88  test rsp,0FFFFFFFFCADD7366h; pass 7
+6638 4394|168503  670f95  ja 6824b4                 ; pass 7
+6651 6780|168837  6adc41  pop rdi                   ; pass 7
+6664 2252|169171  63a65c  mov [rsp+r11],rax         ; pass 7
+6678 2501|169505  640bca  add rbp,8                 ; pass 7
+6691 1510|169839  6277ff  add rbx,4                 ; pass 7
+6704 4740|170173  679cbf  pop rdi                   ; pass 7
+6717 7768|170507  6c6f17  cmc                       ; pass 7
+6730 9638|170841  6f6966  test sil,1Dh              ; pass 7
+6743 2107|171175  636b38  xor [rsp],eax             ; pass 7
+6757 7699|171509  6c52b7  cmp rbp,rdx               ; pass 7
+6770 9947|171843  6fe723  btc ax,35h                ; pass 7
+6783 3359|172177  6569a6  cmc                       ; pass 7
+6796 2586|172511  642e72  bswap ecx                 ; pass 7
+6809 9254|172845  6eccb2  sbb cl,sil                ; pass 7
+6822 6534|173179  6a77db  mov [rsi],r9w             ; pass 7
+6835 1312|173513  6226f6  jmp 66d54f                ; pass 7
+6849 4596|173847  6761de  bt rcx,39h                ; pass 7
+6862 5388|174181  68a492  add al,dil                ; pass 7
+6875 4089|174515  669337  ret                       ; pass 7
+6888 5256|174849  686ec1  jmp 69a749                ; pass 7
+6901 876|175183  617548  clc                       ; pass 7
+6914 9357|175517  6ef69c  test rsp,0FFFFFFFFE5DD87AEh; pass 7
+6928 2426|175851  63ed24  add r10,rax               ; pass 7
+6941 192|176185  605e7a  add dil,3Eh               ; pass 7
+6954 1426|176519  62556f  cmp dil,34h               ; pass 7
+6967 2075|176853  635e53  mov [rsp+rdi],rax         ; pass 7
+6980 9807|177187  6fae13  mov [rsi],r9              ; pass 7
+6993 7037|177521  6b44fd  bswap ax                  ; pass 7
+7007 9807|177855  6fae47  test rcx,rdx              ; pass 7
+7020 876|178189  61754e  jmp 692ece                ; pass 8
+7033 192|178523  605e7a  add dil,3Eh               ; pass 8
+7046 4597|178857  676221  xor ecx,r8d               ; pass 8
+7059 5093|179191  682c54  lea rax,[rsp+140h]        ; pass 8
+7072 7714|179525  6c58f0  cmp spl,bpl               ; pass 8
+7085 4186|179859  66baa0  xchg ah,al                ; pass 8
+7099 3685|180193  65ee66  clc                       ; pass 8
+7112 3129|180527  650bce  add r8,4                  ; pass 8
+7125 4210|180861  66c467  xor dil,bl                ; pass 8
+7138 1094|181195  61ce29  or dx,0B1F1h              ; pass 8
+7151 9286|181529  6ed9e6  xor [rsp],edx             ; pass 8
+7164 6773|181863  6ad960  xor edi,ebx               ; pass 8
+7178 4442|182197  672342  ret                       ; pass 8
+7191 3060|182531  64efa6  cmp rsp,rdi               ; pass 8
+7204 1762|182865  62dea9  add r10,rax               ; pass 8
+7217 2770|183199  6479a3  lea r10,[6479A3h]         ; pass 8
+7230 9500|183533  6f30f0  neg ecx                   ; pass 8
+7243 7707|183867  6c564b  neg ecx                   ; pass 8
+7257 9496|184201  6f2f99  ret                       ; pass 8
+7270 2419|184535  63ea31  clc                       ; pass 8
+7283 2275|184869  63af92  sub cx,r12w               ; pass 8
+7296 7768|185203  6c6ede  sub sil,dl                ; pass 8
+7309 7497|185537  6c00aa  cmc                       ; pass 8
+7322 6630|185871  6a9f0f  ror bpl,0CEh              ; pass 8
+7335 9417|186205  6f0f07  cmp dil,bl                ; pass 8
+7349 6609|186539  6a964d  jmp 6caab8                ; pass 8
+7362 830|186873  6162ad  push rsi                  ; pass 8
+7375 8779|187207  6e0b08  stc                       ; pass 8
+7388 4223|187541  66c9ad  jmp 64763c                ; pass 8
+7401 1248|187875  620cec  push r10                  ; pass 8
+7414 6553|188209  6a7fa3  not r11b                  ; pass 8
+7428 2948|188543  64c1e4  add rbx,1                 ; pass 8
+7443 5547|188945  68e598  add rcx,r11               ; pass 8, the sum is 34
+7454 9802|189211  6fabf7  cmp r11b,0F3h             ; pass 8
+7467 4392|189545  670e8a  bswap edx                 ; pass 8
+7480 8332|189879  6d550e  movsxd r9,r13d            ; pass 8
+7493 6667|190213  6aae2a  shrd r8,rbx,0A4h          ; pass 8
+7507 5074|190547  6824b4  jmp r10                   ; pass 8
+7520 7699|190881  6c52b4  cmp cl,40h                ; pass 8
+7533 2467|191215  63fe1a  movsxd rax,eax            ; pass 8
+7546 565|191549  60f696  inc r11b                  ; pass 8
+7559 6088|191883  69c217  not r11b                  ; pass 8
+7572 3744|192217  660659  jmp 6642eb                ; pass 8
+7585 3076|192551  64f62f  stc                       ; pass 8
+7599 6934|192885  6b1b26  stc                       ; pass 8
+7612 2817|193219  648cb0  jmp 6e2c5f                ; pass 8
+7625 7699|193553  6c52b7  cmp rbp,rdx               ; pass 8
+7638 8387|193887  6d6b42  rol r9b,47h               ; pass 8
+7651 7028|194221  6b4177  ror eax,8                 ; pass 8
+7664 3960|194555  665e99  stc                       ; pass 8
+7678 4723|194889  67958b  test r15w,r13w            ; pass 8
+7691 6798|195223  6ae36a  jmp 6a20f4                ; pass 8
+7704 4774|195557  67aa76  cmc                       ; pass 8
+7717 7931|195891  6cb187  jmp r10                   ; pass 8
+7730 2771|196225  6479eb  ror dl,2                  ; pass 8
+7743 3359|196559  6569c8  rol dil,4                 ; pass 8
+7757 6004|196893  699fd7  push r8                   ; pass 8
+7770 1058|197227  61bf84  jmp 6a725d                ; pass 8
+7783 5996|197561  699cc7  clc                       ; pass 8
+7796 1886|197895  6310fd  add rbp,4                 ; pass 8
+7809 3105|198229  650232  cmc                       ; pass 8
+7822 4722|198563  679564  neg dil                   ; pass 8
+7835 1988|198897  633a8d  mov rcx,[rsi+8]           ; pass 8
+7849 7399|199231  6bd874  rol dil,4                 ; pass 8
+7862 5387|199565  68a476  mov r9,[rsp+rdx]          ; pass 8
+7875 9893|199899  6fd112  cdqe                      ; pass 8
+7888 5388|200233  68a4b5  bswap eax                 ; pass 8
+7901 9893|200567  6fd14c  add rbp,4                 ; pass 8
+7914 3673|200901  65e983  cmp di,r12w               ; pass 9
+7928 7399|201235  6bd878  xor r8b,dil               ; pass 9
+7941 5573|201569  68effd  push r10                  ; pass 9
+7954 2426|201903  63ed1f  pop r8                    ; pass 9
+7967 1309|202237  6225fd  ror ah,0CCh               ; pass 9
+7980 2771|202571  6479d6  dec dl                    ; pass 9
+7993 9958|202905  6febe1  bswap eax                 ; pass 9
+8007 2552|203239  6420b0  bsf edx,edi               ; pass 9
+8020 4753|203573  67a1b4  add r8,1                  ; pass 9
+8033 2096|203907  6366a4  test esp,ecx              ; pass 9
+8046 1711|204241  62c999  clc                       ; pass 9
+8059 9641|204575  6f6a81  xor bl,bpl                ; pass 9
+8072 6453|204909  6a56d2  test ecx,0FAFFB090h       ; pass 9
+8085 9641|205243  6f6a62  sar ecx,5Ah               ; pass 9
+8099 7871|205577  6c98f0  xor eax,ebx               ; pass 9
+8112 4455|205911  672882  add r11,4                 ; pass 9
+8125 8710|206245  6def04  adc sil,90h               ; pass 9
+8138 9116|206579  6e9492  ror ecx,11h               ; pass 9
+8151 8710|206913  6def21  test r8d,5FF7D74Eh        ; pass 9
+8164 4453|207247  6727b5  sub rdi,8                 ; pass 9
+8178 7707|207581  6c55e9  movzx rcx,cx              ; pass 9
+8191 7823|207915  6c855c  jmp r10                   ; pass 9
+8204 8027|208249  6cd85d  ror cl,cl                 ; pass 9
+8217 8853|208583  6e2945  add r11,4                 ; pass 9
+8230 4128|208917  66a331  shr bp,cl                 ; pass 9
+8243 766|209251  61489b  mov rbp,[rsp+rdx]         ; pass 9
+8257 4453|209585  672792  add dl,0C9h               ; pass 9
+8270 5102|209919  683035  stc                       ; pass 9
+8283 6818|210253  6aeb88  clc                       ; pass 9
+8296 5102|210587  683021  nop                       ; pass 9
+8309 6934|210921  6b1b22  xor r11b,dil              ; pass 9
+8322 1729|211255  62d135  shr dil,cl                ; pass 9
+8332 5547|211492  68e598  add rcx,r11               ; pass 9, the sum is 55
+8349 6284|211923  6a1223  sub dl,dl                 ; pass 9
+8362 2368|212257  63d5b7  or sil,r11b               ; pass 9
+8375 1752|212591  62da5a  add rbx,4                 ; pass 9
+8388 5131|212925  683c1f  add r10,rax               ; pass 9
+8401 3724|213259  65fe7b  cmc                       ; pass 9
+8414 7699|213593  6c52ac  lea rdx,[rsp+140h]        ; pass 9
+8428 6780|213927  6adc36  push rdi                  ; pass 9
+8441 8042|214261  6cde83  xor dil,r11b              ; pass 9
+8454 2501|214595  640bb8  mov rax,[rbp]             ; pass 9
+8467 1510|214929  6277f3  mov [rbp],rcx             ; pass 9
+8480 4740|215263  679cb5  push rdi                  ; pass 9
+8493 7768|215597  6c6f0c  xor [rsp],eax             ; pass 9
+8507 9638|215931  6f695b  movzx r9,bp               ; pass 9
+8520 2107|216265  636b2a  push rdi                  ; pass 9
+8533 3275|216599  654778  add r10,rax               ; pass 9
+8546 9946|216933  6fe710  test r14b,0FEh            ; pass 9
+8559 3359|217267  656991  bsf rcx,rsi               ; pass 9
+8572 3327|217601  655c83  jmp 642e6d                ; pass 9
+8585 9254|217935  6ecca6  xor dil,r8b               ; pass 9
+8599 6534|218269  6a77cb  cqo                       ; pass 9
+8612 1312|218603  6226eb  btc r8,7Eh                ; pass 9
+8625 4596|218937  6761d0  not rcx                   ; pass 9
+8638 5387|219271  68a481  sub rsi,8                 ; pass 9
+8651 4089|219605  66932d  pop r8                    ; pass 9
+8664 5255|219939  686eb4  mov r11,[rsi+8]           ; pass 9
+8678 3179|220273  652069  not ecx                   ; pass 9
+8691 5223|220607  68619f  jmp 6ef691                ; pass 9
+8704 2426|220941  63ed1a  push r8                   ; pass 9
+8717 192|221275  605e6b  or cx,196Eh               ; pass 9
+8730 1426|221609  625564  test bh,48h               ; pass 9
+8743 2075|221943  635e46  xor r8b,dil               ; pass 9
+8757 9807|222277  6fae03  movsx eax,dx              ; pass 9
+8770 7037|222611  6b44eb  sar r9d,3Dh               ; pass 9
+8783 9807|222945  6fae3e  clc                       ; pass 9
+8796 876|223279  617548  clc                       ; pass 10
+8809 192|223613  605e6b  or cx,196Eh               ; pass 10
+8822 4596|223947  676211  sal cx,0B0h               ; pass 10
+8835 6048|224281  69b1cd  movsxd r11,r11d           ; pass 10
+8849 7714|224615  6c58e0  test r10,r14              ; pass 10
+8862 5260|224949  6870b7  mov r9b,22h               ; pass 10
+8875 3685|225283  65ee55  test rcx,3B9DDB94h        ; pass 10
+8888 4102|225617  66984d  mov edx,[r8]              ; pass 10
+8901 4210|225951  66c45a  rcl dh,cl                 ; pass 10
+8914 1094|226285  61ce16  add r11,8                 ; pass 10
+8928 9286|226619  6ed9db  not edx                   ; pass 10
+8941 6773|226953  6ad950  cmc                       ; pass 10
+8954 1642|227287  62ad9c  cmp r11,rsi               ; pass 10
+8967 3060|227621  64ef9c  clc                       ; pass 10
+8980 1762|227955  62dea1  and bl,r11b               ; pass 10
+8993 2770|228289  647996  sal ch,0FFh               ; pass 10
+9007 5230|228623  686447  xor ecx,esi               ; pass 10
+9020 7707|228957  6c5641  neg ecx                   ; pass 10
+9033 6370|229291  6a34f6  movsxd rcx,ecx            ; pass 10
+9046 2418|229625  63ea2a  inc ebp                   ; pass 10
+9059 2275|229959  63af83  or al,al                  ; pass 10
+9072 7768|230293  6c6ed3  push rsi                  ; pass 10
+9085 7497|230627  6c009e  xor [rsp],r9d             ; pass 10
+9099 6630|230961  6a9efc  add r8w,0E910h            ; pass 10
+9112 9416|231295  6f0efd  shld esi,r9d,1Eh          ; pass 10
+9125 6608|231629  6a963f  pop rsi                   ; pass 10
+9138 5238|231963  68677b  jmp 6162a0                ; pass 10
+9151 8779|232297  6e0af4  movzx r11d,sp             ; pass 10
+9164 4223|232631  66c9a2  test r12b,25h             ; pass 10
+9178 3134|232965  650db3  movsxd rax,eax            ; pass 10
+9191 8320|233299  6d501c  sub r11b,40h              ; pass 10
+9204 4394|233633  670f95  ja 6824b4                 ; pass 10
+9220 5547|234039  68e598  add rcx,r11               ; pass 10, the sum is 89
+9230 9801|234301  6fabea  cmp r11b,r12b             ; pass 10
+9243 4391|234635  670e7c  stc                       ; pass 10
+9257 8332|234969  6d5501  add r8b,3Ah               ; pass 10
+9270 6667|235303  6aae1f  mov r8b,0D3h              ; pass 10
+9283 7699|235637  6c52b4  cmp cl,40h                ; pass 10
+9296 3960|235971  665e9d  add r10,rax               ; pass 10
+9309 2467|236305  63fe0b  pop rdi                   ; pass 10
+9322 6935|236639  6b1b51  cmp dil,1Ch               ; pass 10
+9335 1381|236973  624315  jmp 69c20f                ; pass 10
+9349 2320|237307  63c1f5  rol eax,2                 ; pass 10
+9362 4070|237641  668b61  xor eax,edi               ; pass 10
+9375 6934|237975  6b1b17  movzx r11d,byte ptr [rbx] ; pass 10
+9388 2817|238309  648ca7  ror esi,12h               ; pass 10
+9401 5719|238643  692bac  jmp 6c95c7                ; pass 10
+9414 8387|238977  6d6b36  movsx r9d,r8w             ; pass 10
+9428 4845|239311  67c789  add rbx,4                 ; pass 10
+9441 3511|239645  65a7a9  rol dil,cl                ; pass 10
+9454 4723|239979  67957d  mov [rsp+rdi],rax         ; pass 10
+9467 6798|240313  6ae35f  inc r8b                   ; pass 10
+9480 4774|240647  67aa69  add dil,3Eh               ; pass 10
+9493 5093|240981  682c5c  jmp 61bf81                ; pass 10
+9507 2771|241315  6479de  movzx ax,dh               ; pass 10
+9520 3359|241649  6569bb  sal cl,92h                ; pass 10
+9533 3333|241983  655ed5  not eax                   ; pass 10
+9546 9808|242317  6fae7b  jmp 682c54                ; pass 10
+9559 8915|242651  6e428a  rol eax,0Bh               ; pass 10
+9572 1886|242985  6310f2  stc                       ; pass 10
+9585 9802|243319  6fac4a  jmp r10                   ; pass 10
+9599 4722|243653  679557  neg dil                   ; pass 10
+9612 7931|243987  6cb187  jmp r10                   ; pass 10
+9625 7399|244321  6bd866  xor cx,r15w               ; pass 10
+9638 5387|244655  68a46b  lahf                      ; pass 10
+9651 9892|244989  6fd105  mov eax,77FCF1E1h         ; pass 10
+9664 5388|245323  68a4a9  cmc                       ; pass 10
+9678 9893|245657  6fd13f  mov ax,1B4Bh              ; pass 10
+9691 4722|245991  679511  adc rdi,0FFFFFFFFEFEF7097h
+9704 9674|246325  6f77db  rcl cl,cl
+9717 2504|246659  640d0a  or r8b,cl
+9730 3899|246993  66459e  jmp 682c54
+9743 2641|247327  6444f3  cmp bh,0D7h
+9757 7713|247661  6c589e  not dl
+9770 2642|247995  64451f  xor [rsp],eax
+9783 6510|248329  6a6e49  movsx r9d,bp
+9796 7896|248663  6ca340  jmp 670c43
+9809 8680|248997  6de2d4  movsxd r9,r9d
+9822 8770|249331  6e076d  jmp 6e5daa
+9835 7420|249665  6be11c  xor r11b,r10b
+9849 2347|249999  63cd22  dec r9d
+9862 7419|250333  6be0d9  sal r9b,cl
+9875 4886|250667  67d83f  add r10,8
+9888 4705|251001  678e3f  mov r9d,[rbp]
+9901 955|251335  61958e  clc
+9914 4704|251669  678df4  bt r9w,0F1h
+9928 3255|252003  653f2d  ja 6d941e
+9941 1171|252337  61ed90  jmp 60bfb1
+9954 2849|252671  6499c9  rcl di,cl
+9967 7212|253005  6b8c48  clc
+9980 8596|253339  6dc072  not edi
+9993 1690|253673  62c147  bts edi,r9d">
+<img src="data:image/png;base64,
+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" width="760" height="220" alt="">
+<i class="again" style="left:12.258%;top:55.471%"></i><i class="again" style="left:21.14%;top:55.471%"></i><i class="again" style="left:30.023%;top:55.471%"></i><i class="again" style="left:38.905%;top:55.471%"></i><i class="again" style="left:47.787%;top:55.471%"></i><i class="again" style="left:56.67%;top:55.471%"></i><i class="again" style="left:65.552%;top:55.471%"></i><i class="again" style="left:74.434%;top:55.471%"></i><i class="again" style="left:83.317%;top:55.471%" hidden></i><i class="again" style="left:92.199%;top:55.471%"></i>
+</div>
+<div class="ends"><span>step 0</span> <span>253,841</span></div>
+<div class="reading" data-longest="239979  67957d  mov [rsp+rdi],rax         ; pass 10xxxxxxxxxxxxxxx"><code class="language-asm">211492  68e598  add rcx,r11               ; pass 9, the sum is 55</code></div>
+</div>

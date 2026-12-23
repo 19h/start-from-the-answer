@@ -1,0 +1,37 @@
+<div class="panel">
+<div class="spans" aria-hidden="true"><span style="left:calc(8.302% + 1px);width:calc(19.875% - 2px)">line 1</span> <span style="left:calc(28.177% + 1px);width:calc(14.374% - 2px)">line 2</span> <span style="left:calc(42.551% + 1px);width:calc(10.954% - 2px)">line 3</span> <span style="left:calc(53.504% + 1px);width:calc(18.463% - 2px)">line 4</span> <span style="left:calc(71.967% + 1px);width:calc(19.008% - 2px)">freight</span> <span style="left:calc(90.975% + 1px);width:calc(9.025% - 2px)">credit</span></div>
+<div class="plot forks" role="img" aria-label="One line for the run, with 25 forks: 20 exits, four that are shut, and a detour" style="--x:80.31%;--y:68.463%" data-now="21" data-readings="
+234 9412|9446    count != 0\ncount 4 -&gt; 0\nparts at 9468, due 0
+538 5000|21716   (0x4022c0 | member) &gt; 0\na decoy: always true, and the other way is a detour
+1122 2443|45291   stock1 &lt; requested1\nstock1 2 -&gt; 966656\nparts at 45321, due 9652
+1562 7857|63027   stock1 != 0\nstock1 2 -&gt; 0\nparts at 63060, due 5962
+2084 3130|84088   eligible1 != 0\neligible1 1 -&gt; 0\nparts at 84112, due 8540
+2266 3003|91455   member != 0\nmember 1 -&gt; 0\nparts at 91476, due 8690
+2770 8746|111758  0x4022e8 != 0x4022c0 + 40*count\ncount 4 -&gt; 1\nparts at 111782, due 3013
+3149 8421|127056  stock2 &gt;= requested2\nstock2 6 -&gt; 0\nparts at 127086, due 4235
+3408 5000|137536  requested2 != 0\ncannot fail: no order line is for zero units
+3930 3568|158597  eligible2 == 0\neligible2 0 -&gt; 1\nparts at 158621, due 8216
+4205 6938|169689  0x402310 != 0x4022c0 + 40*count\ncount 4 -&gt; 2\nparts at 169713, due 7713
+4584 1409|184987  stock3 &lt; requested3\nstock3 0 -&gt; 532480\nparts at 185017, due 12713
+5024 2149|202723  stock3 == 0\nstock3 0 -&gt; 1\nparts at 202756, due 10352
+5301 6938|213888  0x402338 != 0x4022c0 + 40*count\ncount 4 -&gt; 3\nparts at 213912, due 7713
+5680 6938|229186  stock4 &gt;= requested4\nstock4 3 -&gt; 0\nparts at 229216, due 7713
+5939 5000|239666  requested4 != 0\ncannot fail: no order line is for zero units
+6461 3385|260727  eligible4 != 0\neligible4 1 -&gt; 0\nparts at 260751, due 8315
+6644 5000|268094  member != 0\ncannot fail: decided at step 91455
+7147 3722|288397  0x402360 == 0x4022c0 + 40*count\ncount 4 -&gt; 12\nparts at 288421, due 8173
+7429 5000|299781  weight != 0\ncannot fail: something ships
+7720 7381|311515  net &gt; 7499\nprice1 1499 -&gt; 512\nparts at 311536, due 7033
+8031 6846|324067  weight &gt; 2000\ngrams1 850 -&gt; 128, grams2 280 -&gt; 43\nparts at 324102, due 7815
+8683 7306|350355  express != 0\nexpress 1 -&gt; 0\nparts at 350379, due 7170
+9048 3064|365096  remote == 0\nremote 0 -&gt; 1\nparts at 365126, due 8615
+9375 9133|378278  net &gt; credit\ncredit 1200 -&gt; 524288\nparts at 378302, due 1345">
+<div class="marks way"><i class="exit down" style="left:2.341%;height:60px"></i><i class="decoy" style="left:5.382%"></i><i class="exit up" style="left:11.224%;height:35px"></i><i class="exit down" style="left:15.619%;height:39px"></i><i class="exit up" style="left:20.839%;height:25px"></i><i class="exit up" style="left:22.664%;height:27px"></i><i class="exit down" style="left:27.696%;height:51px"></i><i class="exit down" style="left:31.487%;height:47px"></i><i class="shut over" style="left:34.084%"></i><i class="exit up" style="left:39.304%;height:19px"></i><i class="exit down" style="left:42.052%;height:26px"></i><i class="exit up" style="left:45.844%;height:49px"></i><i class="exit up" style="left:50.239%;height:39px"></i><i class="exit down" style="left:53.006%;height:26px"></i><i class="exit down" style="left:56.797%;height:26px"></i><i class="shut over" style="left:59.394%"></i><i class="exit up" style="left:64.613%;height:22px"></i><i class="shut" style="left:66.439%"></i><i class="exit up" style="left:71.471%;height:17px"></i><i class="shut" style="left:74.292%"></i><i class="exit down" style="left:77.2%;height:32px"></i><i class="now exit down" style="left:80.31%;height:25px"></i><i class="exit down" style="left:86.825%;height:31px"></i><i class="exit up" style="left:90.478%;height:26px"></i><i class="exit down" style="left:93.745%;height:56px"></i></div>
+</div>
+<div class="ends"><span>step 0</span> <span>403,518</span></div>
+<div class="reading hang" data-longest="324067  weight &gt; 2000
+grams1 850 -&gt; 128, grams2 280 -&gt; 43
+parts at 324102, due 7815xxxxxxxxxxxxxxxxx"><code class="language-text">324067  weight &gt; 2000
+grams1 850 -&gt; 128, grams2 280 -&gt; 43
+parts at 324102, due 7815</code></div>
+</div>

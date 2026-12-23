@@ -1,0 +1,16 @@
+<div class="panel">
+<div class="lanes">
+<ol>
+<li class="head"><span></span> <b>n = 10</b> <b>n = 11</b></li>
+<li><span><i>235478</i> ~i + n <span class="note">an addition, where the source compares</span></span> <b>ffffffff</b> <b>0</b></li>
+<li><span><i>235692</i> i − n <span class="note">its complement: 10 − 10, and 10 − 11</span></span> <b>0</b> <b>ffffffff</b></li>
+<li><span><i>236683</i> flags <span class="note">the word that a comparison would leave</span></span> <b>46h</b> <b>97h</b></li>
+<li><span><i>242923</i> SF ≠ OF <span class="note">less than, for signed numbers</span></span> <b>0</b> <b>40h</b></li>
+<li><span><i>243017</i> bit <span class="note">the same, shifted down</span></span> <b>0</b> <b>1</b></li>
+<li><span><i>243183</i> mask <span class="note">the bit, minus one</span></span> <b>ffff…ffff</b> <b>0</b></li>
+<li><span><i>244269</i> bytecode <span class="note">where it goes on</span></span> <b>61c361</b> <b>61c439</b></li>
+<li><span><i>245787</i> jmp r10 <span class="note">the last step that both runs share</span></span> <b>67619d</b> <b>635def</b></li>
+</ol>
+<div class="part"><span class="note">out of the loop</span> <span class="note">back to its top</span></div>
+</div>
+</div>

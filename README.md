@@ -12,6 +12,7 @@ The article is about getting a formula back out of a virtualized program without
 | [experiment/](experiment/) | The harness that runs protected code in RAX and records it, the slicer and lifters that came before the article, and the protected Fibonacci program. |
 | [fulfillment/](fulfillment/) | The order-pricing program: source, a protected build, a protected and packed build, the packed build's [captured image](fulfillment/payload/), and the recovered formulas. |
 | [fibonacci-hello/](fibonacci-hello/) | The source of the Fibonacci program. |
+| [figures/](figures/) | The figures of the article, their data, and the script that draws them from the recordings. |
 | [rax/](rax/), [linux-loader/](linux-loader/) | The emulator, at the exact version that was used, and one of its dependencies. See [VENDORED.md](VENDORED.md). |
 
 The literature is in [REFERENCES.md](REFERENCES.md), and as BibTeX in [references.bib](references.bib).
