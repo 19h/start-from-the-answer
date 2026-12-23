@@ -83,6 +83,14 @@ By hand.
 
 By hand.
 
+## The cards
+
+![The title of the article above a field of dots, and the Fibonacci numbers in a gap that runs through it](cards/start-from-the-answer.png)
+
+This is the picture that a link to the article shows. The dots are the map of section 1 with fewer cells: 600 columns and 116 rows. It is parted at the ten additions to make room for their sums, and each sum stands at the time when the run computed it. The arrows lead back from the answer. Nothing reads the 89.
+
+X gets [a card with one more line](cards/start-from-the-answer-x.png), because it prints no description next to a picture.
+
 ## The files
 
 - `*.html` is what stands in the text of the article. These files have no style of their own. The blog's style sheet gives them their look.
