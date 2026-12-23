@@ -76,7 +76,7 @@ Times are from an Apple M4 Max.
 | 11 | a Windows program for the harness | `python pe2elf.py PROGRAM.exe OUT.elf` |
 | 12 | the table-driven toy | `python toy_engine.py $H toy.o`, see below |
 | 13 | in one piece, by cut points, and a proof that must fail | `python cutpoints.py whole 4`, `python cutpoints.py cuts 80`, `python cutpoints.py cuts 80 bug` |
-| 13 | without the partial sums | `python cutpoints.py cuts 16 total` (90 s), and the same without `total` (0.2 s) |
+| 13 | without the partial sums | `python cutpoints.py cuts 16 total` (about 100 s), and the same without `total` (0.2 s) |
 | 15 | inputs that the slice did not reach | `python frontier.py $T/10.trace $E/ultra rbx rax rbx rbp` |
 | 15 | what the slice was made from | `python frontier.py $T/mixed.trace $L/checkout.raw 0x4022b0:8` (8 s) |
 | 15 | mixed Boolean-arithmetic | `python mba.py` (30 s, all of it z3 giving up) |
